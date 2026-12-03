@@ -67,7 +67,7 @@ const ResumeInput = () => {
       
       const data = await response.json();
       if (data.success) {
-        navigate("/ai-interview");
+        navigate(`/ai-interview/${data.result._id}`);
       }
     } catch (error) {
       toast.error("Internal Server Error");
@@ -192,13 +192,13 @@ const ResumeInput = () => {
                 --Select Target Company--
               </option>
               <option
-                value="service-based-companies"
+                value="service-based"
                 className="bg-[rgb(25,25,25)] text-white text-center font-bold"
               >
                 Service Based Companies
               </option>
               <option
-                value="product-based-companies"
+                value="product-based"
                 className="bg-[rgb(25,25,25)] text-white text-center font-bold"
               >
                 Product Based Companies

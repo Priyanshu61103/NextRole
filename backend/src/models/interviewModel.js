@@ -6,31 +6,34 @@ const interviewSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    positionType: {
+    mode: {
       type: String,
-      required: true,
+      enum: ["Job", "Internship"],
+      default: "Internship",
     },
     targetCompany: {
       type: String,
+      enum: ["service-based", "product-based", "startup"],
       required: true,
     },
     positionTitle: {
       type: String,
       required: true,
+      trim: true,
+    },
+    resumeText: {
+      type: String,
+      default: "",
     },
     positionDescription: {
       type: String,
-      required: true,
+      default: "",
     },
-    resume: {
-      type: String,
-      required: true,
-    },
-    transcript: [
+    messagesArray: [
       {
         role: {
           type: String,
-          enum: ["user", "assistant", "system"],
+          enum: ["assistant", "user", "system"],
           required: true,
         },
         content: {
@@ -41,22 +44,38 @@ const interviewSchema = new mongoose.Schema(
           type: Date,
           default: Date.now,
         },
+        updatedAt: {
+          type: Date,
+          default: Date.now,
+        },
       },
     ],
-    finalFeedback: {
-      score: Number,
-      notes: String,
+    feedback: [
+      {
+        score: {
+          type: Number,
+        },
+        strengths: [
+          {
+            type: String,
+          },
+        ],
+        pointsToImprove: [
+          {
+            type: String,
+          },
+        ],
+      },
+    ],
+    status: {
+      type: String,
+      enum: ["initialized","in-progress", "completed","abondoned"],
+      default: "in-progress",
     },
-    status:{
-        type:String,
-        enum:["initialized","in-progress","completed","abandoned"],
-        required:true
-    }
   },
-  // Automatically adds createdAt and updatedAt
-  { timestamps: true },
+  { timestamps: true }
 );
 
-const interviewModel = mongoose.model("interviewData", interviewSchema);
+const interviewModel = mongoose.model("Interview", interviewSchema);
 
 export default interviewModel;

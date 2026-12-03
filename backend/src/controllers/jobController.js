@@ -57,10 +57,7 @@ export async function fetchJobDataController(req, resp) {
     const jobEligibility = req.body.jobEligibility;
     const skip = (page - 1) * limit;
     let totalJobs;
-    if (
-      !jobEligibility.experience ||
-      (jobEligibility.experience && jobEligibility.experience != "+5")
-    ) {
+    if (!jobEligibility.experience || (jobEligibility.experience && jobEligibility.experience != "+5")) {
       if (!jobEligibility.ctc)
         totalJobs = await jobModel.countDocuments(jobEligibility);
       else {

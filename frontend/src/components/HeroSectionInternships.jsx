@@ -16,13 +16,14 @@ const HeroSectionInternships = () => {
 
   const fetchInternshipData = async () => {
     try {
-      const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-internship-data`,
-        {
-          method: "GET",
-          credentials: "include",
-        },
-      );
+      const response = await fetch(`${VITE_BACKEND_URL}/fetch-internship-data`, {
+        "method": "POST",
+        "credentials": "include",
+        "body":JSON.stringify({internshipEligibility:{}}),
+        "headers":{
+          "content-type":"application/json"
+        }
+      });
 
       if (!response.ok) {
         toast.error("Internal Server Error");
@@ -32,7 +33,7 @@ const HeroSectionInternships = () => {
       const data = await response.json();
 
       if (data.success) {
-        setInternshipData(data.result);
+        setInternshipData(data.result.internshipData);
         return;
       }
       console.log(data.message);

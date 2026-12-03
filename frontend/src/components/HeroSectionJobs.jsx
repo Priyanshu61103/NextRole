@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setDetails } from "../utils/redux/slice/detailSlice/detailSlice";
-
+import {toast} from "react-toastify";
 const HeroSectionJobs = () => {
   const hostSwitch = useSelector((state) => state.hostSwitch.value);
   const details = useSelector((state) => state.details.value);
@@ -16,8 +16,12 @@ const HeroSectionJobs = () => {
   const fetchJobData = async () => {
     try {
       const response = await fetch(`${VITE_BACKEND_URL}/fetch-job-data`, {
-        method: "GET",
-        credentials: "include",
+        "method": "POST",
+        "credentials": "include",
+        "body":JSON.stringify({jobEligibility:{}}),
+        "headers":{
+          "content-type":"application/json"
+        }
       });
 
       if (!response.ok) {
@@ -28,7 +32,7 @@ const HeroSectionJobs = () => {
       const data = await response.json();
 
       if (data.success) {
-        setJobData(data.result);
+        setJobData(data.result.jobData);
         return;
       }
       console.log(data.message);

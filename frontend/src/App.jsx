@@ -53,7 +53,7 @@ const App = () => {
           <Route path="/resume" element={<Protected><Resume /></Protected>}></Route>
           <Route path="/jobhost" element={<Protected><Jobs2 /></Protected>}></Route>
           <Route path="/internshiphost" element={<Protected><Internships2 /></Protected>}></Route>
-          <Route path="/aiinterview" element={<Protected><Interview /></Protected>}></Route>
+          <Route path="/aiinterview/:id" element={<Protected><Interview /></Protected>}></Route>
           <Route path="/jobdetails" element={<Protected><JobDetails /></Protected>}></Route>
           <Route
             path="/internshipdetails"
