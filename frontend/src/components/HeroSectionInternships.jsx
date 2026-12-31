@@ -97,7 +97,7 @@ const HeroSectionInternships = () => {
           onClick={() => setCounter1((prev) => Math.max(0, prev - 1))}
           aria-label="Previous internships"
         >
-          <img src="less_than_icon.png" alt="Previous" className="h-5 w-3" />
+          <img src="/less_than_icon.png" alt="Previous" className="h-5 w-3" />
         </button>
 
         <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -110,7 +110,7 @@ const HeroSectionInternships = () => {
               >
                 <div>
                   <div className="h-7 w-fit px-2 border-2 border-gray-200 rounded-xl flex justify-center items-center gap-1">
-                    <img src="../target_icon.png" alt="" className="h-5 w-5" />
+                    <img src="/target_icon.png" alt="" className="h-5 w-5" />
                     <h1 className="text-xs text-blue-200">Actively Hiring</h1>
                   </div>
                   <div className="w-full min-h-20 flex justify-between gap-2 mt-2">
@@ -149,7 +149,7 @@ const HeroSectionInternships = () => {
                   <div className="flex flex-wrap gap-2 justify-between items-center mt-2">
                     <div className="flex items-center gap-2">
                       <img
-                        src="../date_posted_icon.png"
+                        src="/date_posted_icon.png"
                         alt=""
                         className="h-4 w-4 shrink-0"
                       />
@@ -180,7 +180,7 @@ const HeroSectionInternships = () => {
           }
           aria-label="Next internships"
         >
-          <img src="more_than_icon.png" alt="Next" className="h-5 w-5" />
+          <img src="/more_than_icon.png" alt="Next" className="h-5 w-5" />
         </button>
       </div>
     </div>

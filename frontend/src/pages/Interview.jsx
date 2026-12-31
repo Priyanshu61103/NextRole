@@ -58,7 +58,7 @@ const Interview = () => {
               </button>
             </div>
             <div className="w-full max-w-xs md:max-w-sm lg:w-auto lg:max-w-none flex justify-center">
-              <img src="../faang-logo.webp" alt="" className="max-w-full h-auto" />
+              <img src="/faang-logo.webp" alt="" className="max-w-full h-auto" />
             </div>
           </div>
         </div>

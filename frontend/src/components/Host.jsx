@@ -42,7 +42,7 @@ const Host = () => {
         >
           <div className="min-h-24 lg:h-30 w-full lg:w-95 text-gray-200 pl-2 p-3 lg:p-5 flex items-center border-b-2 gap-x-2 border-blue-400">
             <div className="h-14 w-14 lg:h-20 lg:w-20 pt-2 shrink-0">
-              <img src="../job-icon.png" alt="" />
+              <img src="/job-icon.png" alt="" />
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="font-semibold">Jobs</h1>
@@ -51,7 +51,7 @@ const Host = () => {
               </p>
             </div>
             <div className="h-5 w-5 shrink-0">
-              <img src="plus-icon-2.png" alt="" />
+              <img src="/plus-icon-2.png" alt="" />
             </div>
           </div>
         </Link>
@@ -62,7 +62,7 @@ const Host = () => {
         >
           <div className="min-h-24 lg:h-30 w-full lg:w-95 text-gray-200 pl-2 p-3 lg:p-5 flex items-center gap-x-2 border-blue-400">
             <div className="h-14 w-14 lg:h-20 lg:w-20 pt-2 shrink-0">
-              <img src="../job-icon.png" alt="" />
+              <img src="/job-icon.png" alt="" />
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="font-semibold">Internships</h1>
@@ -71,7 +71,7 @@ const Host = () => {
               </p>
             </div>
             <div className="h-5 w-5 shrink-0">
-              <img src="plus-icon-2.png" alt="" />
+              <img src="/plus-icon-2.png" alt="" />
             </div>
           </div>
         </Link>

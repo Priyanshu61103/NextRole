@@ -61,7 +61,7 @@ const ApplicationDetails = () => {
             </h3>
             <div className="flex flex-wrap justify-center md:justify-start gap-3 lg:gap-x-10">
               <div className="border-2 border-blue-600 rounded-full w-fit p-2 flex mt-2 lg:mt-5 justify-center items-center">
-                <img src="../target_icon.png" alt="" className="h-8 w-fit" />
+                <img src="/target_icon.png" alt="" className="h-8 w-fit" />
                 <p className="text-xs sm:text-sm text-gray-300 font-bold mt-1">
                   {details.payload.numberOfOpenings} Openings Available
                 </p>
@@ -128,7 +128,7 @@ const ApplicationDetails = () => {
                       <button className="flex text-gray-200 text-xs justify-center items-center gap-x-2 border-2 border-blue-600 rounded-2xl p-2 mt-1 max-w-full">
                         <button className="border-2 border-gray-300 rounded-lg shrink-0">
                           <img
-                            src="../pdfIcon.png"
+                            src="/pdfIcon.png"
                             alt=""
                             className="h-7 w-7"
                           />

@@ -17,7 +17,7 @@ const Footer = () => {
         {/* Brand */}
         <div className="w-full lg:max-w-xs flex flex-col items-start">
           <img
-            src="../logo_darkmode.png"
+            src="/logo_darkmode.png"
             alt="NextRole Logo"
             className="h-28 sm:h-32 lg:h-36 w-auto object-contain -ml-2"
           />
@@ -51,16 +51,16 @@ const Footer = () => {
           </h1>
           <div className="flex gap-x-4 lg:gap-x-5 mt-4 lg:mt-8">
             <button className="h-10 w-10 rounded-full border-2 border-blue-500 flex justify-center items-center hover:bg-blue-500/15 transition-colors cursor-pointer">
-              <img src="../google.png" alt="Google" />
+              <img src="/google.png" alt="Google" />
             </button>
             <button className="h-10 w-10 rounded-full border-2 border-blue-500 flex justify-center items-center hover:bg-blue-500/15 transition-colors cursor-pointer">
-              <img src="../instagram.png" alt="Instagram" />
+              <img src="/instagram.png" alt="Instagram" />
             </button>
             <button className="h-10 w-10 rounded-full border-2 border-blue-500 flex justify-center items-center hover:bg-blue-500/15 transition-colors cursor-pointer">
-              <img src="../x_icon.png" alt="X" />
+              <img src="/x_icon.png" alt="X" />
             </button>
             <button className="h-10 w-10 rounded-full border-2 border-blue-500 flex justify-center items-center hover:bg-blue-500/15 transition-colors cursor-pointer">
-              <img src="../facebook-icon.png" alt="Facebook" />
+              <img src="/facebook-icon.png" alt="Facebook" />
             </button>
           </div>
         </div>

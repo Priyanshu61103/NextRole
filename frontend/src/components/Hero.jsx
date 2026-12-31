@@ -42,7 +42,7 @@ const Hero = () => {
             </div>
           </div>
           <div className="w-full max-w-sm md:max-w-md lg:w-auto lg:max-w-none flex justify-center">
-            <img src="../hero_image.png" alt="" className="max-w-full h-auto" />
+            <img src="/hero_image.png" alt="" className="max-w-full h-auto" />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ const Hero = () => {
           <div className="h-auto lg:h-80 w-full flex flex-col md:flex-row justify-around items-center gap-6 lg:gap-0">
             <div className="h-auto lg:h-80 w-full max-w-110 lg:w-110 rounded-2xl border-2 border-gray-300 overflow-hidden">
               <img
-                src="../ai_mock_interview_image.png"
+                src="/ai_mock_interview_image.png"
                 alt=""
                 className="h-48 sm:h-56 lg:h-60 w-full lg:w-110 object-cover rounded-t-2xl border-b-2 border-b-gray-300"
               />
@@ -78,7 +78,7 @@ const Hero = () => {
 
             <div className="h-auto lg:h-80 w-full max-w-110 lg:w-110 rounded-2xl border-2 border-gray-300 overflow-hidden">
               <img
-                src="../resume-analysis.png"
+                src="/resume-analysis.png"
                 alt=""
                 className="h-48 sm:h-56 lg:h-60 w-full lg:w-110 object-cover rounded-t-2xl border-b-2 border-b-gray-300"
               />

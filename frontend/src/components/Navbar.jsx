@@ -22,7 +22,7 @@ const Navbar = () => {
         style={{ backgroundColor: "rgb(12, 12, 12)" }}
       >
         <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="shrink-0">
-          <img src="../logo_darkmode.png" alt="" className="w-fit h-14 sm:h-16 object-contain" />
+          <img src="/logo_darkmode.png" alt="" className="w-fit h-14 sm:h-16 object-contain" />
         </Link>
         <button
           onClick={() => setIsMobileMenuOpen(true)}
@@ -49,7 +49,7 @@ const Navbar = () => {
         style={{ backgroundColor: "rgb(12, 12, 12)" }}
       >
         <div className="flex justify-between items-center border-b border-gray-800 pb-4">
-          <img src="../logo_darkmode.png" alt="" className="h-12 w-fit object-contain" />
+          <img src="/logo_darkmode.png" alt="" className="h-12 w-fit object-contain" />
           <button
             onClick={() => setIsMobileMenuOpen(false)}
             aria-label="Close menu"
@@ -123,7 +123,7 @@ const Navbar = () => {
                 setIsMobileMenuOpen(false);
               }}
             >
-              <img src="../plus-icon.png" alt="" className="h-5 w-5" />
+              <img src="/plus-icon.png" alt="" className="h-5 w-5" />
               <h1>Host</h1>
             </button>
           )}
@@ -162,7 +162,7 @@ const Navbar = () => {
         className="hidden lg:flex h-25 w-full bg-black justify-around items-center mb-5"
       >
         <div>
-          <img src="../logo_darkmode.png" alt="" className="w-fit h-35" />
+          <img src="/logo_darkmode.png" alt="" className="w-fit h-35" />
         </div>
 
         <Link to="/">
@@ -194,7 +194,7 @@ const Navbar = () => {
                   : "h-12 w-35 flex justify-center items-center rounded-xl text-black font-bold bg-blue-400 gap-x-2 z-22"
               }
             >
-              <img src="../ailogo.png" alt="" className="h-5 w-5" />
+              <img src="/ailogo.png" alt="" className="h-5 w-5" />
               <h1>AI Features</h1>
             </button>
           </div>
@@ -205,7 +205,7 @@ const Navbar = () => {
                 className="h-12 w-25 flex justify-center items-center rounded-xl text-black font-bold gap-x-2 bg-blue-400"
                 onClick={() => dispatch(setHostSwitch())}
               >
-                <img src="../plus-icon.png" alt="" className="h-5 w-5" />
+                <img src="/plus-icon.png" alt="" className="h-5 w-5" />
                 <h1>Host</h1>
               </button>
             )}

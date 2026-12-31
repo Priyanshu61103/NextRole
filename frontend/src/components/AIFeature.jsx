@@ -54,7 +54,7 @@ const AIFeature = () => {
         <Link to="/resume" onClick={() => dispatch(setButton())}>
           <div className="h-25 w-90 mx-4 text-gray-300 text-xl flex justify-center">
             <div className="flex gap-5">
-              <img src="ailogo2.png" alt="" className="h-12 w-12" />
+              <img src="/ailogo2.png" alt="" className="h-12 w-12" />
               <div>
                 <h1 className="font-semibold">Resume Analysis</h1>
                 <p className="text-xs">
@@ -64,7 +64,7 @@ const AIFeature = () => {
               </div>
               <div>
                 <img
-                  src="../plus-icon-2.png"
+                  src="/plus-icon-2.png"
                   alt=""
                   className="h-6 w-6 relative top-4"
                 />

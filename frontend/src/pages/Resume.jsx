@@ -179,14 +179,14 @@ const Resume = () => {
               className="h-14 lg:h-15 w-full max-w-55 lg:w-55 bg-blue-500 rounded-xl p-4 lg:p-5 flex gap-x-1 justify-center items-center"
               onClick={resumeHandler}
             >
-              <img src="../download.png" alt="" className="h-8 w-8" />
+              <img src="/download.png" alt="" className="h-8 w-8" />
               <h1 className="text-md text-black font-bold">Scan your Resume</h1>
             </button>
           </div>
         </div>
 
         <div className="relative lg:bottom-2 lg:left-20 flex justify-center">
-          <img src="../resume.png" alt="" className="max-w-full h-auto" />
+          <img src="/resume.png" alt="" className="max-w-full h-auto" />
         </div>
       </div>
 
@@ -284,7 +284,7 @@ const Resume = () => {
           <div className="h-auto py-8 lg:py-0 lg:h-100 w-full max-w-200 lg:w-200 rounded-xl border-2 border-dotted border-gray-300 px-4">
             <div className="flex justify-center">
               <img
-                src="../download-2.png"
+                src="/download-2.png"
                 alt=""
                 className="h-28 w-28 sm:h-36 sm:w-36 lg:h-40 lg:w-40"
               />
@@ -305,7 +305,7 @@ const Resume = () => {
                 className="h-14 lg:h-15 w-full max-w-55 lg:w-55 bg-blue-500 rounded-xl p-4 lg:p-5 flex gap-x-1 justify-center items-center"
                 onClick={resumeHandler2}
               >
-                <img src="../download.png" alt="" className="h-8 w-8" />
+                <img src="/download.png" alt="" className="h-8 w-8" />
                 <h1 className="text-md text-black font-bold">
                   Scan your Resume
                 </h1>

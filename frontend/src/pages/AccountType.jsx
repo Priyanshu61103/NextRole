@@ -19,11 +19,11 @@ const AccountType = () => {
         <div className="flex bg-blue-600 items-end justify-center h-56 sm:h-64 md:h-auto lg:h-full w-full md:w-2/5 lg:w-100 border-b-4 md:border-b-0 md:border-r-4 border-blue-600 rounded-t-2xl md:rounded-tr-none md:rounded-bl-2xl md:rounded-tl-2xl shrink-0">
           <div className="flex flex-col items-center lg:block">
             <img
-              src="../public/logo_favicon.png"
+              src="/public/logo_favicon.png"
               alt=""
               className="h-16 sm:h-20 lg:h-35 relative lg:left-33"
             />
-            <img src="../public/students_signup_image.png" alt="" className="max-h-36 sm:max-h-44 lg:max-h-none object-contain" />
+            <img src="/public/students_signup_image.png" alt="" className="max-h-36 sm:max-h-44 lg:max-h-none object-contain" />
           </div>
         </div>
         <div className="p-5 sm:p-6 lg:p-5 flex-1">

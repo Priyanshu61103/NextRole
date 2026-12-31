@@ -264,7 +264,7 @@ const Apply = () => {
               </div>
             </form>
             <img
-              src="../public/target_icon.png"
+              src="/public/target_icon.png"
               alt=""
               className="h-32 sm:h-48 lg:h-100 w-fit max-w-full object-contain"
             />

@@ -211,14 +211,14 @@ const Profiledetails = () => {
         >
           <div className="h-40 sm:h-52 lg:h-128 w-full lg:w-100 bg-blue-500 rounded-t-2xl lg:rounded-tr-none lg:rounded-tl-2xl border-b-8 z-10 border-gray-200 overflow-hidden flex items-end justify-center lg:block">
             <img
-              src="../students_signup_image.png"
+              src="/students_signup_image.png"
               alt=""
               className="h-36 sm:h-48 lg:h-110 w-full lg:w-100 object-contain relative lg:top-28 z-0"
             />
           </div>
           <div className="flex justify-center lg:block py-2 lg:py-0">
             <img
-              src="../logo_darkmode.png"
+              src="/logo_darkmode.png"
               alt=""
               className="h-16 sm:h-20 lg:h-50 relative lg:bottom-14"
             />

@@ -146,7 +146,7 @@ const InterviewRoom = () => {
     >
       <div className="flex justify-between items-center px-3 py-2 lg:p-0 lg:items-start gap-2">
         <img
-          src="../public/logo_darkmode.png"
+          src="/public/logo_darkmode.png"
           alt=""
           className="h-16 sm:h-24 lg:h-40 relative lg:bottom-5 shrink-0"
         />
@@ -175,7 +175,7 @@ const InterviewRoom = () => {
         <div className="min-h-64 h-auto lg:h-80 w-full max-w-120 lg:w-120 border-4 border-blue-600 rounded-2xl flex justify-center items-center p-4 lg:p-0">
           <div className="flex flex-col gap-4 justify-center items-center max-w-full">
             <img
-              src="../public/ai-interviewer-image.png"
+              src="/public/ai-interviewer-image.png"
               alt="/"
               className={`rounded-full h-24 w-24 sm:h-28 sm:w-28 lg:h-30 lg:w-30 border-4 p-2 shrink-0 object-cover ${aiSpeaking ? "border-emerald-600" : "border-blue-600"}`}
             />

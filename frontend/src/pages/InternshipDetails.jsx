@@ -90,7 +90,7 @@ const Details = () => {
                   <div>
                     <button className="h-7 w-32 border-2 border-blue-500 flex gap-x-2 rounded-full justify-center items-center">
                       <img
-                        src="../location_image.png"
+                        src="/location_image.png"
                         alt=""
                         className="h-5 w-5"
                       />
@@ -104,7 +104,7 @@ const Details = () => {
                   </div>
                   <div>
                     <button className="h-7 w-40 border-2 border-blue-500 flex gap-x-2 rounded-full justify-center items-center">
-                      <img src="../date_icon.png" alt="" className="h-5 w-8" />
+                      <img src="/date_icon.png" alt="" className="h-5 w-8" />
                       <p className="lg:text-md text-sm font-semibold text-gray-300">
                         START DATE
                       </p>
@@ -117,7 +117,7 @@ const Details = () => {
                   <div>
                     <button className="h-7 w-32 border-2 border-blue-500 flex gap-x-2 rounded-full justify-center items-center">
                       <img
-                        src="../company_logo.png"
+                        src="/company_logo.png"
                         alt=""
                         className="h-5 w-5"
                       />
@@ -132,7 +132,7 @@ const Details = () => {
 
                   <div>
                     <button className="h-7 w-32 border-2 border-blue-500 flex gap-x-2 rounded-full justify-center items-center">
-                      <img src="../date_icon.png" alt="" className="h-5 w-5" />
+                      <img src="/date_icon.png" alt="" className="h-5 w-5" />
                       <p className="text-md font-semibold text-gray-300">
                         APPLY BY
                       </p>

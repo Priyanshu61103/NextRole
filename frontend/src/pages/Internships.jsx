@@ -121,7 +121,7 @@ const Internships = () => {
                   style={{ backgroundColor: "rgb(20, 20 , 20)" }}
                 >
                   <div className="h-7 w-30 border-2 border-gray-200 rounded-xl flex justify-center items-center">
-                    <img src="../target_icon.png" alt="" className="h-7 w-7" />
+                    <img src="/target_icon.png" alt="" className="h-7 w-7" />
                     <h1 className="text-xs text-blue-400">Actively Hiring</h1>
                   </div>
                   <div className="w-full lg:w-160 min-h-20 lg:h-20 flex mt-1 flex-row justify-between items-center gap-3">
@@ -149,7 +149,7 @@ const Internships = () => {
                     <div>
                       <div className="flex gap-2 mt-3 lg:mt-5">
                         <img
-                          src="../location_image.png"
+                          src="/location_image.png"
                           alt=""
                           className="h-4 w-4"
                         />
@@ -161,7 +161,7 @@ const Internships = () => {
                       <div className="flex justify-between mt-2">
                         <div className="flex gap-2">
                           <img
-                            src="../date_posted_icon.png"
+                            src="/date_posted_icon.png"
                             alt=""
                             className="h-4 w-4"
                             style={{ backgroundColor: "rgb(20, 20 , 20)" }}

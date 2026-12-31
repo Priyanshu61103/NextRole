@@ -161,7 +161,7 @@ const MyApplications = () => {
                 {user == "candidate" ? (
                   <div className="h-7 w-32 border-2 border-gray-200 rounded-xl flex justify-center items-center gap-1 px-2">
                     <img
-                      src="../target_icon.png"
+                      src="/target_icon.png"
                       alt=""
                       className="h-4 w-4 object-contain flex-shrink-0"
                     />
@@ -172,7 +172,7 @@ const MyApplications = () => {
                 ) : (
                   <div className="h-7 w-32 border-2 border-gray-200 rounded-xl flex justify-center items-center gap-1 px-2">
                     <img
-                      src="../target_icon.png"
+                      src="/target_icon.png"
                       alt=""
                       className="h-4 w-4 object-contain flex-shrink-0"
                     />
@@ -202,7 +202,7 @@ const MyApplications = () => {
                   <div>
                     <div className="flex gap-2 mt-5">
                       <img
-                        src="../location_image.png"
+                        src="/location_image.png"
                         alt=""
                         className="h-4 w-4"
                       />
@@ -212,7 +212,7 @@ const MyApplications = () => {
                     <div className="flex justify-between mt-2">
                       <div className="flex gap-2">
                         <img
-                          src="../date_posted_icon.png"
+                          src="/date_posted_icon.png"
                           alt=""
                           className="h-4 w-4"
                           style={{ backgroundColor: "rgb(20, 20 , 20)" }}
