@@ -135,7 +135,6 @@ const Login = () => {
 
       if (data.success) {
         toast.success(`Welcome back,${data.payload.name}`);
-        document.cookie = `token=${data.token}`;
         localStorage.setItem("userName", data.payload.userName);
         localStorage.setItem("user", data.payload.user);
         navigate("/");
