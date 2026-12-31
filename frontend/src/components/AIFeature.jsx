@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { setButton } from "../utils/Redux/Slice/buttonSlice/buttonSlice";
+import { setButton } from "../utils/Redux/slice/buttonSlice/buttonSlice";
 
 const AIFeature = () => {
   const button = useSelector((state) => state.button.value);

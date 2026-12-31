@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { setHostSwitch } from "../utils/Redux/Slice/hostSlice/hostSlice";
+import { setHostSwitch } from "../utils/redux/slice/hostSlice/hostSlice";
 
 const Host = () => {
   const hostSwitch = useSelector((state) => state.hostSwitch.value);
