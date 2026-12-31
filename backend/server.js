@@ -18,6 +18,9 @@ import { Server } from "socket.io";
 const app = express();
 const PORT = process.env.PORT;
 const httpServer = http.createServer(app);
+// browser talks to render over https and render tells to server but without trust proxy , express thinks connection to be insecure https and do not send cookie
+// so set trust proxy 1 that tells it is secure https
+app.set("trust proxy", 1)
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

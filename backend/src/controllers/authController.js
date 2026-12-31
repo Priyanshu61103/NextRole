@@ -276,7 +276,7 @@ export async function loginVerificationController(req, resp) {
       }
     } else if (data.user == "recruiter") {
       if (data.auth == "google") {
-        const client = new OAuth2Client(process.env.GOOGLE_CLIEENT_ID);
+        const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
         const ticket = await client.verifyIdToken({
           idToken: data.token,
           audience: process.env.GOOGLE_CLIENT_ID,
@@ -285,7 +285,7 @@ export async function loginVerificationController(req, resp) {
       } else {
         email = data.email;
       }
-      const result = await recruiterModel.findOne({ email: data.email });
+      const result = await recruiterModel.findOne({ email: email });
       if (result) {
         if (data.auth == "local") {
           let flag = false;
