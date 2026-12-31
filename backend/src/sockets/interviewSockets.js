@@ -1,149 +1,168 @@
-import cookie from "cookie";
-import jwt from "jsonwebtoken";
-import interviewModel from "../models/interviewModel";
-import {
-  evaluateInterview,
-  streamingInterviewMessages,
-} from "../services/interviewService";
+import interviewModel from "../models/interviewModel.js";
+import { evaluateInterview, streamingInterviewMessages } from "../services/interviewService.js";
 
-export function initInterviewSockets(io) {
-  const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
-
-  io.use(async (socket, next) => {
-    try {
-      const cookieHeader = socket.handshake.headers.cookie || "";
-      const cookies = cookie.parse(cookieHeader);
-      const { token } = cookies;
-      if (!token) {
-        return next(new Error("Token is missing"));
-      }
-      const user = await jwt.verify(token, JWT_SECRET_KEY, {
-        expiresIn: "10d",
-      });
-      console.log("User is Authenticated");
-      socket.user = user;
-      next();
-    } catch (error) {
-      return next(new Error(error.message || "Authentication Error"));
-    }
-  });
-
+export function initInterviewSocket(io) {
   io.on("connection", (socket) => {
     socket.on("join-interview", async ({ sessionId }) => {
+      console.log("Joining Interview on Backend");
       try {
-        const interview = await interviewModel.findById(sessionId);
-        if (!interview) {
-          return socket.emit("interview-error", {
-            message: "Session does not exist",
-            success: false,
-          });
+        if (!sessionId) {
+          return socket.emit("interview-error", "session id is required");
         }
 
-        socket.join(sessionId);
+        const result = await interviewModel.findById(sessionId);
 
-        if (interview.messagesArray.length === 1) {
-          interview.status = "in-progress";
-          socket.emit("ai-stream-start");
+        if (!result) {
+          return socket.emit("interview-error", "Session is invalid");
+        }
 
-          const firstQuestion = await streamingInterviewMessages(
-            interview.messagesArray,
+        if (result.user.toString() != socket.userName.toString()) {
+          return socket.emit("interview-error", "Session is invalid");
+        }
+
+        const roomId = sessionId.toString();
+        socket.join(roomId);
+
+        const checkGreeting = result.messagesArray.some(
+          (msg) => msg.role == "assistant",
+        );
+
+        if (!checkGreeting && result.status !== "completed") {
+          io.to(roomId).emit("ai-session-start", { sessionId: roomId });
+
+          const messages = result.messagesArray || [];
+          const greetingPrompt = {
+            role: "user",
+            content:
+              "Greet me briefly and ask your first interview question to start the session.",
+          };
+
+          const greetingReply = await streamingInterviewMessages(
+            [...messages, greetingPrompt],
             (token) => {
-              socket.emit("ai-token", { token });
+              io.to(roomId).emit("ai-token", { sessionId: roomId, token });
             },
           );
 
-          interview.messagesArray.push({
+          result.messagesArray.push({
             role: "assistant",
-            content: firstQuestion,
+            content: greetingReply,
           });
-          await interview.save();
+          await result.save();
 
-          return socket.emit("ai-stream-end", { fullReply: firstQuestion });
-        } else {
-          const pastMessages = interview.messagesArray.filter(
-            (msg) => msg.role !== "system",
-          );
-          return socket.emit("session-history", pastMessages);
+          io.to(roomId).emit("ai-session-end", {
+            sessionId: roomId,
+            reply: greetingReply,
+          });
         }
-      } catch (error) {
-        console.error("join-interview error:", error);
-        return socket.emit("interview-error", {
-          message: "Failed to join interview session",
-          success: false,
+
+        return socket.emit("interview-start", {
+          status: "in-progress",
+          turnCount: result.messagesArray.filter(
+            (data) => data.role != "system",
+          ).length,
         });
+      } catch (error) {
+        console.log("Socket Error", error);
+        return socket.emit("interview-error", "Session is invalid");
       }
     });
 
     socket.on("user-answer", async ({ sessionId, answer }) => {
       try {
-        const result = await interviewModel.findById(sessionId);
-        if (!result) {
-          return socket.emit({ message: "Invalid session Id", success: false });
+        const maxQuestions = 6;
+        const cleanAnswer = answer.trim() || "";
+        if (!sessionId || cleanAnswer == "") {
+          return socket.emit(
+            "interview-error",
+            "Session ID and answer is required",
+          );
         }
+
+        const result = await interviewModel.findById(sessionId);
+
+        if (!result) {
+          return socket.emit("interview-error", "Session ID is invalid");
+        }
+
+        if (result.user.toString() != socket.userName.toString()) {
+          return socket.emit("interview-error", "Session ID is invalid");
+        }
+
         if (result.status == "completed") {
-          return socket.emit({
-            message: "Session is already complete",
-            success: false,
+          return socket.emit(
+            "interview-error",
+            "Interview is already completed",
+          );
+        }
+
+        const assistantQuestions = result.messagesArray.filter(
+          (data) => data.role == "assistant",
+        ).length;
+
+        const roomId = sessionId.toString();
+        socket.join(roomId);
+
+        result.messagesArray.push({ role: "user", content: cleanAnswer , status:"in-progress"});
+        await result.save();
+
+        if (assistantQuestions >= maxQuestions) {
+          io.to(roomId).emit("ai-session-start", { sessionId: roomId });
+          const messages = result.messagesArray || [];
+          const endingPrompt = {
+            role: "user",
+            content:
+              "We have reached the end of our interview questions. Give ONLY a warm, natural 1-2 sentence spoken closing thanking the candidate and letting them know their detailed feedback and score are ready in their Interview History. Do NOT include any summary, bullet points, or markdown formatting.",
+          };
+          const endingReply = await streamingInterviewMessages(
+            [...messages, endingPrompt],
+            (token) => {
+              io.to(roomId).emit("ai-token", { sessionId: roomId, token });
+            },
+          );
+
+          result.messagesArray.push({
+            role: "assistant",
+            content: endingReply,
+          });
+
+          result.status = "completed";
+          await result.save();
+
+          const scoreEvaluation = await evaluateInterview(messages,result.positionTitle,result.targetCompany);
+          result.feedback = scoreEvaluation;
+           await result.save(); 
+          return io.to(roomId).emit("ai-session-end", {
+            status: "completed",
+            turnCount: result.messagesArray.filter(
+              (data) => data.role != "system",
+            ).length,
+            reply: endingReply,
           });
         }
 
-        result.messagesArray.push({
-          role: "user",
-          content: answer,
-        });
+        io.to(roomId).emit("ai-session-start", { sessionId: roomId });
 
-        await result.save();
-        socket.emit("ai-stream-start");
-        const result2 = await streamingInterviewMessages(
+        let fullReply = await streamingInterviewMessages(
           result.messagesArray,
           (token) => {
-            socket.emit("ai-token", { token });
+            io.to(roomId).emit("ai-token", { sessionId: roomId, token });
           },
         );
 
-        result.messagesArray.push({
-          role: "assistant",
-          content: result2,
-        });
-
+        result.messagesArray.push({ role: "assistant", content: fullReply });
         await result.save();
 
-        return socket.emit("ai-stream-end", result2);
-      } catch (error) {
-        return socket.emit("interview-error", {
-          message: "Failed to join interview session",
-          success: false,
+        return io.to(roomId).emit("ai-session-end", {
+          status: "in-progress",
+          turnCount: result.messagesArray.filter(
+            (data) => data.role != "system",
+          ).length,
+          reply: fullReply,
         });
-      }
-    });
-
-    socket.on("end-interview", async ({ sessionId }) => {
-      try {
-        const result = await interviewModel.findById(sessionId);
-        if (!result) {
-          return socket.emit({ message: "Invalid session Id", success: false });
-        }
-        if (result.status == "completed") {
-          return socket.emit({
-            message: "Session is already complete",
-            success: false,
-          });
-        }
-
-        const result2 = await evaluateInterview(
-          result.messagesArray,
-          result.positionTitle,
-          result.targetCompany,
-        );
-        result.feedback.push(result2);
-        result.status = "completed";
-        await result.save();
-        return socket.emit("interview-end",{"feedback":result2});
       } catch (error) {
-        return socket.emit("interview-error", {
-          message: "Failed to join interview session",
-          success: false,
-        });
+        console.log(error);
+        return socket.emit("interview-error", "Socket Error");
       }
     });
   });

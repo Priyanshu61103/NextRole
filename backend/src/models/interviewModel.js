@@ -8,7 +8,7 @@ const interviewSchema = new mongoose.Schema(
     },
     mode: {
       type: String,
-      enum: ["Job", "Internship"],
+      enum: ["job", "internship"],
       default: "Internship",
     },
     targetCompany: {
@@ -55,6 +55,9 @@ const interviewSchema = new mongoose.Schema(
         score: {
           type: Number,
         },
+        summary: {
+          type: String,
+        },
         strengths: [
           {
             type: String,
@@ -69,7 +72,7 @@ const interviewSchema = new mongoose.Schema(
     ],
     status: {
       type: String,
-      enum: ["initialized","in-progress", "completed","abondoned"],
+      enum: ["initialized","in-progress","completed","abondoned"],
       default: "in-progress",
     },
   },

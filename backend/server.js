@@ -11,18 +11,13 @@ import resumeAnalysisRouter from "./src/routes/resumeAnalysisRoute.js";
 import interviewRoute from "./src/routes/interviewRoute.js";
 import applyRouter from "./src/routes/applyRoute.js";
 import http from "http";
+import { socketAuth } from "./src/sockets/socketAuth.js";
+import { initInterviewSocket } from "./src/sockets/interviewSockets.js";
 import { Server } from "socket.io";
-import { initInterviewSockets } from "./src/sockets/interviewSockets.js";
 
 const app = express();
 const PORT = process.env.PORT;
 const httpServer = http.createServer(app);
-const io = new Server(httpServer, {
-  cors: {
-    credentials: true,
-    origin: "http://localhost:5173",
-  },
-});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -31,9 +26,16 @@ app.use(cookieParser());
 app.use(
   cors({
     credentials: true,
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
   }),
 );
+
+const io = new Server(httpServer,{
+  cors:{
+      credentials:true,
+      origin:process.env.FRONTEND_URL,
+  }
+});
 
 await dbConnection();
 app.use(authRouter);
@@ -43,9 +45,8 @@ app.use(profileRouter);
 app.use(resumeAnalysisRouter);
 app.use(interviewRoute);
 app.use(applyRouter);
-
-initInterviewSockets(io);
-
-httpServer.listen(PORT, () => {
-  console.log("Server is running on Port", PORT);
+socketAuth(io);
+initInterviewSocket(io);
+httpServer.listen(PORT,()=>{
+   console.log(`Server is running on ${PORT}`);
 });

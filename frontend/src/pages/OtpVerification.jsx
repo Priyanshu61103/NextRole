@@ -37,14 +37,14 @@ const OtpVerification = () => {
     }
   };
   return (
-    <div className="min-w-screen min-h-screen flex justify-center items-center bg-[url(../job.png)] bg-cover">
-      <div className="h-60 w-100 bg-white rounded-2xl p-4">
+    <div className="w-full lg:min-w-screen min-h-screen overflow-x-hidden px-2 sm:px-4 py-8 lg:p-0 flex justify-center items-center bg-[url(../job.png)] bg-cover">
+      <div className="h-auto min-h-60 w-full max-w-100 lg:w-100 bg-white rounded-2xl p-3 sm:p-4">
         <div className="text-center">
           <h1 className="font-bold text-md lg:text-lg">Otp Verification</h1>
           <p className="text-xs lg:text-sm text-gray-600">
             Please give otp sent on your email address
           </p>
-          <div className="my-8 ml-12">
+          <div className="my-6 sm:my-8 flex justify-center lg:block lg:ml-12 overflow-x-auto">
             <OTPInput
               value={otp}
               onChange={setOtp}
@@ -61,7 +61,7 @@ const OtpVerification = () => {
           </div>
           <button
             onClick={submitHandler}
-            className="bg-black text-white font-semibold p-2 w-70 rounded-2xl"
+            className="bg-black text-white font-semibold p-2 w-full max-w-70 lg:w-70 rounded-2xl"
           >
             Submit Otp
           </button>

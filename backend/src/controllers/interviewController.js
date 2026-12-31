@@ -83,3 +83,28 @@ Instructions:
       .send({ message: "Internal Server Error", success: false });
   }
 }
+
+export async function fetchInterviewDataController(req,resp){
+   try{
+      const { user } = req.params;
+      const result = await interviewModel.find({user});
+      if(!result) return resp.status(500).send({message:"Interview History Not Fetched",success:false});
+      return resp.status(200).send({message:"Interview History Fetched Successsfully",success:true,result});  
+   }catch(error){
+      console.log(error); 
+      return resp.status(500).send({message:"Internal Server Error",success:false});  
+   }
+}
+
+export async function fetchInterviewScoreController(req,resp){
+   try{
+      const { sessionId } = req.params;
+      console.log(sessionId);
+      const result = await interviewModel.findOne({_id:sessionId});
+      if(!result) return resp.status(404).send({message:"Interview Data Not Fetched",success:false});
+      return resp.status(200).send({message:"Interview Data Fetched Successsfully",success:true,result});     
+   }catch(error){
+      console.log(error); 
+      return resp.status(500).send({message:"Internal Server Error",success:false}); 
+   }
+}

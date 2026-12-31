@@ -9,11 +9,11 @@ import { setProfileData } from "../utils/redux/slice/profileDataSlice/profileDat
 const Home = () => {
   const profileData = useSelector((state) => state.profileData.value);
   const dispatch = useDispatch();
-  const VITE_BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
+  const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
   const fetchUserData = async () => {
     try {
       const response = await fetch(`${VITE_BACKEND_URL}/fetch-user-data`, {
-        credentials:"include",
+        credentials: "include",
         method: "POST",
         body: JSON.stringify({
           userName: localStorage.getItem("userName"),
@@ -38,13 +38,13 @@ const Home = () => {
   };
   console.log(profileData);
   useEffect(() => {
-    // if (profileData == {}) 
+    // if (profileData == {})
     fetchUserData();
   }, []);
 
   return (
     <div
-      className="h-770 w-full text-white"
+      className="min-h-screen lg:h-770 w-full text-white overflow-x-hidden"
       style={{ backgroundColor: "rgb(25,25,25)" }}
     >
       <Navbar />

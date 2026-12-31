@@ -203,29 +203,29 @@ const Profiledetails = () => {
   };
 
   return (
-    <div className="h-screen w-screen flex justify-center items-center bg-[url(../profile-page.png)] bg-cover">
-     <div className="h-150 w-220 bg-white rounded-2xl flex">
+    <div className="min-h-screen w-full overflow-x-hidden py-6 px-4 lg:p-0 lg:h-screen lg:w-screen flex justify-center items-center bg-[url(../profile-page.png)] bg-cover">
+     <div className="h-auto lg:h-150 w-full max-w-220 lg:w-220 bg-white rounded-2xl flex flex-col lg:flex-row overflow-hidden">
         <div
-          className="h-150 w-100 rounded-bl-2xl"
+          className="h-auto lg:h-150 w-full lg:w-100 rounded-t-2xl lg:rounded-tr-none lg:rounded-bl-2xl shrink-0"
           style={{ backgroundColor: "rgb(25,25,25)" }}
         >
-          <div className="h-128 w-100 bg-blue-500 rounded-tl-2xl border-b-8 z-10 border-gray-200">
+          <div className="h-40 sm:h-52 lg:h-128 w-full lg:w-100 bg-blue-500 rounded-t-2xl lg:rounded-tr-none lg:rounded-tl-2xl border-b-8 z-10 border-gray-200 overflow-hidden flex items-end justify-center lg:block">
             <img
               src="../students_signup_image.png"
               alt=""
-              className="h-110 w-100 object-contain relative top-28 z-0"
+              className="h-36 sm:h-48 lg:h-110 w-full lg:w-100 object-contain relative lg:top-28 z-0"
             />
           </div>
-          <div>
+          <div className="flex justify-center lg:block py-2 lg:py-0">
             <img
               src="../logo_darkmode.png"
               alt=""
-              className="h-50 relative bottom-14"
+              className="h-16 sm:h-20 lg:h-50 relative lg:bottom-14"
             />
           </div>
         </div>
-        <div className="w-120 flex justify-center p-4">
-          <div>
+        <div className="w-full lg:w-120 flex justify-center p-4 sm:p-6 lg:p-4">
+          <div className="w-full lg:w-auto">
             <h1 className="text-3xl font-bold text-center">Profile Details</h1>
             <h2 className="text-xs lg:text-sm text-gray-500 text-center">
               Please Fill Your Profile Details and get Started with NextRole
@@ -235,11 +235,11 @@ const Profiledetails = () => {
                 <form
                   action=""
                   className={
-                    profilePage == 1 ? "flex flex-wrap gap-8 mt-2" : "hidden"
+                    profilePage == 1 ? "flex flex-wrap gap-4 sm:gap-6 lg:gap-8 mt-2" : "hidden"
                   }
                   encType="multipart/form-data"
                 >
-                  <div className="w-40">
+                  <div className="lg:w-40 w-full sm:w-40">
                     <label htmlFor="first-name">First Name</label>
                     <input
                       type="text"
@@ -247,8 +247,8 @@ const Profiledetails = () => {
                       value={firstName}
                       className={
                         firstNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setFirstNameValidity(true);
@@ -256,7 +256,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-40">
+                  <div className="lg:w-40 w-full sm:w-40">
                     <label htmlFor="last-name">Last Name</label>
                     <input
                       type="text"
@@ -264,8 +264,8 @@ const Profiledetails = () => {
                       value={lastName}
                       className={
                         lastNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setLastNameValidity(true);
@@ -273,7 +273,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-30">
+                  <div className="lg:w-30 w-full sm:w-30">
                     <label htmlFor="mobile-number">Mobile</label>
                     <input
                       type="text"
@@ -281,8 +281,8 @@ const Profiledetails = () => {
                       value={mobileNumber}
                       className={
                         mobileNumberValidity
-                          ? "border-2 border-black rounded-lg h-5 w-30 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-30 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-30 w-full sm:w-30 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-30 w-full sm:w-30 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setMobileNumberValidity(true);
@@ -290,14 +290,14 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-30">
+                  <div className="lg:w-30 w-full sm:w-30">
                     <p className="ml-1">Resume</p>
                     <label
                       htmlFor="resume"
                       className={
                         resumeValidity
-                          ? "flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer"
-                          : "flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white font-semibold mt-1 border-2 border-red-500 cursor-pointer"
+                          ? "flex justify-center items-center bg-blue-500 rounded-xl h-10 lg:w-30 w-full sm:w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer"
+                          : "flex justify-center items-center bg-blue-500 rounded-xl h-10 lg:w-30 w-full sm:w-30 p-2 text-white font-semibold mt-1 border-2 border-red-500 cursor-pointer"
                       }
                     >
                       Select File
@@ -312,7 +312,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-30">
+                  <div className="lg:w-30 w-full sm:w-30">
                     <label htmlFor="cgpa">Cgpa</label>
                     <input
                       type="text"
@@ -320,8 +320,8 @@ const Profiledetails = () => {
                       value={cgpa}
                       className={
                         cgpaValidity
-                          ? "border-2 border-black rounded-lg h-5 w-30 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-30 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-30 w-full sm:w-30 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-30 w-full sm:w-30 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setCgpaValidity(true);
@@ -329,15 +329,15 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-50">
+                  <div className="lg:w-50 w-full sm:w-50">
                     <label htmlFor="college-name">College Name</label>
                     <input
                       type="text"
                       id="college-name"
                       className={
                         collegeNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-50 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-50 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
                       }
                       value={collegeName}
                       onChange={(event) => {
@@ -347,7 +347,7 @@ const Profiledetails = () => {
                     />
                   </div>
 
-                  <div className="w-50">
+                  <div className="lg:w-50 w-full sm:w-50">
                     <label htmlFor="course">Course</label>
                     <input
                       type="text"
@@ -355,8 +355,8 @@ const Profiledetails = () => {
                       value={course}
                       className={
                         courseValidity
-                          ? "border-2 border-black rounded-lg h-5 w-50 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-50 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setCourseValidity(true);
@@ -365,7 +365,7 @@ const Profiledetails = () => {
                     />
                   </div>
 
-                  <div className="w-50">
+                  <div className="lg:w-50 w-full sm:w-50">
                     <label htmlFor="specialization">Specialization</label>
                     <input
                       type="text"
@@ -373,8 +373,8 @@ const Profiledetails = () => {
                       value={specialization}
                       className={
                         specializationValidity
-                          ? "border-2 border-black rounded-lg h-5 w-50 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-50 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-50 w-full sm:w-50 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setSpecializationValidity(true);
@@ -383,7 +383,7 @@ const Profiledetails = () => {
                     />
                   </div>
 
-                  <div className="w-35">
+                  <div className="lg:w-35 w-full sm:w-35">
                     <label htmlFor="startingYear">Year of Commence</label>
                     <input
                       type="text"
@@ -391,8 +391,8 @@ const Profiledetails = () => {
                       value={startingYear}
                       className={
                         startingYearValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setStartingYearValidity(true);
@@ -401,7 +401,7 @@ const Profiledetails = () => {
                     />
                   </div>
 
-                  <div className="w-35">
+                  <div className="lg:w-35 w-full sm:w-35">
                     <label htmlFor="year-of-graduation">
                       Year of Graduation
                     </label>
@@ -411,8 +411,8 @@ const Profiledetails = () => {
                       value={yearOfGraduation}
                       className={
                         yearOfGraduationValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setYearOfGraduationValidity(true);
@@ -420,7 +420,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-35">
+                  <div className="lg:w-35 w-full sm:w-35">
                     <label htmlFor="years-of-experience">
                       Years of Experience
                     </label>
@@ -435,15 +435,15 @@ const Profiledetails = () => {
                       }}
                       className={
                         yearsOfExperienceValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                     />
                   </div>
-                  <div className="w-100 flex justify-end relative bottom-6 left-8">
+                  <div className="w-full lg:w-100 flex justify-end relative lg:bottom-6 lg:left-8">
                     <button
                       onClick={profilePageHandler}
-                      className="flex gap-x-2 justify-center items-center h-10 w-30 bg-blue-600 p-2 rounded-xl text-white font-bold"
+                      className="flex gap-x-2 justify-center items-center h-10 lg:w-30 w-full sm:w-30 bg-blue-600 p-2 rounded-xl text-white font-bold"
                     >
                       Next
                       <ArrowBigRight color={"white"} />
@@ -454,10 +454,10 @@ const Profiledetails = () => {
                 <form
                   action=""
                   className={
-                    profilePage == 2 ? "flex flex-wrap gap-8 mt-4" : "hidden"
+                    profilePage == 2 ? "flex flex-wrap gap-4 sm:gap-6 lg:gap-8 mt-4" : "hidden"
                   }
                 >
-                  <div className="w-80">
+                  <div className="lg:w-80 w-full sm:w-80">
                     <label htmlFor="summary">Summary</label>
                     <textarea
                       type="text"
@@ -471,12 +471,12 @@ const Profiledetails = () => {
                       }}
                       className={
                         summaryValidity
-                          ? "border-2 border-black rounded-lg p-4 mt-2"
-                          : "border-2 border-red-500 rounded-lg p-4 mt-2"
+                          ? "w-full lg:w-auto border-2 border-black rounded-lg p-4 mt-2"
+                          : "w-full lg:w-auto border-2 border-red-500 rounded-lg p-4 mt-2"
                       }
                     ></textarea>
                   </div>
-                  <div className="w-90">
+                  <div className="lg:w-90 w-full sm:w-90">
                     <label htmlFor="skills">Skills</label>
                     <div className="h-55">
                       <div className="flex flex-wrap gap-x-2">
@@ -506,8 +506,8 @@ const Profiledetails = () => {
                         id="skills"
                         className={
                           skillsArrayValidity
-                            ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                            : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                            ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                            : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                         }
                         onChange={(event) => {
                           setSkillsArrayValidity(true);
@@ -533,10 +533,10 @@ const Profiledetails = () => {
                     </div>
                   </div>
                   <div
-                    className="w-100 flex justify-end"
+                    className="w-full lg:w-100 flex justify-end"
                     onClick={submitHandler}
                   >
-                    <button className="flex gap-x-2 justify-center items-center h-10 w-30 bg-blue-600 p-2 rounded-xl text-white font-bold">
+                    <button className="flex gap-x-2 justify-center items-center h-10 lg:w-30 w-full sm:w-30 bg-blue-600 p-2 rounded-xl text-white font-bold">
                       Submit
                     </button>
                   </div>
@@ -549,11 +549,11 @@ const Profiledetails = () => {
                 <form
                   action=""
                   className={
-                    profilePage == 1 ? "flex flex-wrap gap-8 mt-2" : "hidden"
+                    profilePage == 1 ? "flex flex-wrap gap-4 sm:gap-6 lg:gap-8 mt-2" : "hidden"
                   }
                   encType="multipart/form-data"
                 >
-                  <div className="w-40">
+                  <div className="lg:w-40 w-full sm:w-40">
                     <label htmlFor="first-name">First Name</label>
                     <input
                       type="text"
@@ -561,8 +561,8 @@ const Profiledetails = () => {
                       value={firstName}
                       className={
                         firstNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setFirstNameValidity(true);
@@ -570,7 +570,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-40">
+                  <div className="lg:w-40 w-full sm:w-40">
                     <label htmlFor="last-name">Last Name</label>
                     <input
                       type="text"
@@ -578,8 +578,8 @@ const Profiledetails = () => {
                       value={lastName}
                       className={
                         lastNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-40 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-40 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-40 w-full sm:w-40 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setLastNameValidity(true);
@@ -587,7 +587,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-90">
+                  <div className="lg:w-90 w-full sm:w-90">
                     <label htmlFor="mobile-number">Mobile</label>
                     <input
                       type="text"
@@ -595,8 +595,8 @@ const Profiledetails = () => {
                       value={mobileNumber}
                       className={
                         mobileNumberValidity
-                          ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setMobileNumberValidity(true);
@@ -605,7 +605,7 @@ const Profiledetails = () => {
                     />
                   </div>
 
-                  <div className="w-80">
+                  <div className="lg:w-80 w-full sm:w-80">
                     <label htmlFor="companyName">Company Name</label>
                     <input
                       type="text"
@@ -613,8 +613,8 @@ const Profiledetails = () => {
                       value={companyName}
                       className={
                         companyNameValidity
-                          ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setCompanyNameValidity(true);
@@ -622,15 +622,15 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-80">
+                  <div className="lg:w-80 w-full sm:w-80">
                     <label htmlFor="designation">Designation</label>
                     <input
                       type="text"
                       id="designation"
                       className={
                         designationValidity
-                          ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                       }
                       value={designation}
                       onChange={(event) => {
@@ -639,7 +639,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-80">
+                  <div className="lg:w-80 w-full sm:w-80">
                     <label htmlFor="companyLocation">Company Location</label>
                     <input
                       type="text"
@@ -647,8 +647,8 @@ const Profiledetails = () => {
                       value={companyLocation}
                       className={
                         companyLocationValidity
-                          ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                       }
                       onChange={(event) => {
                         setCompanyLocationValidity(true);
@@ -656,10 +656,10 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-100 flex justify-end relative bottom-6 left-8">
+                  <div className="w-full lg:w-100 flex justify-end relative lg:bottom-6 lg:left-8">
                     <button
                       onClick={profilePageHandler}
-                      className="flex gap-x-2 justify-center items-center h-10 w-30 bg-blue-600 p-2 rounded-xl text-white font-bold"
+                      className="flex gap-x-2 justify-center items-center h-10 lg:w-30 w-full sm:w-30 bg-blue-600 p-2 rounded-xl text-white font-bold"
                     >
                       Next
                       <ArrowBigRight color={"white"} />
@@ -670,18 +670,18 @@ const Profiledetails = () => {
                 <form
                   action=""
                   className={
-                    profilePage == 2 ? "flex flex-wrap gap-8 mt-4" : "hidden"
+                    profilePage == 2 ? "flex flex-wrap gap-4 sm:gap-6 lg:gap-8 mt-4" : "hidden"
                   }
                 >
-                  <div className="w-80">
+                  <div className="lg:w-80 w-full sm:w-80">
                     <label htmlFor="companyWebsite">Company Website</label>
                     <input
                       type="text"
                       id="companyWebsite"
                       className={
                         companyWebsiteValidity
-                          ? "border-2 border-black rounded-lg h-5 w-90 p-4 mt-1"
-                          : "border-2 border-red-500 rounded-lg h-5 w-90 p-4 mt-1"
+                          ? "border-2 border-black rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                          : "border-2 border-red-500 rounded-lg h-5 lg:w-90 w-full sm:w-90 p-4 mt-1"
                       }
                       value={companyWebsite}
                       onChange={(event) => {
@@ -690,7 +690,7 @@ const Profiledetails = () => {
                       }}
                     />
                   </div>
-                  <div className="w-90">
+                  <div className="lg:w-90 w-full sm:w-90">
                     <label htmlFor="targetRoles">Target Roles</label>
                     <div className="h-55">
                       <div className="flex flex-wrap gap-x-2">
@@ -720,8 +720,8 @@ const Profiledetails = () => {
                         id="skills"
                         className={
                           targetRolesArrayValidity
-                            ? "border-2 border-black rounded-lg h-10 w-90 p-4 mt-1"
-                            : "border-2 border-red-500 rounded-lg h-10 w-90 p-4 mt-1"
+                            ? "border-2 border-black rounded-lg h-10 lg:w-90 w-full sm:w-90 p-4 mt-1"
+                            : "border-2 border-red-500 rounded-lg h-10 lg:w-90 w-full sm:w-90 p-4 mt-1"
                         }
                         onChange={(event) => {
                           setTargetRolesArrayValidity(true);
@@ -751,10 +751,10 @@ const Profiledetails = () => {
                     </div>
                   </div>
                   <div
-                    className="w-100 flex justify-end"
+                    className="w-full lg:w-100 flex justify-end"
                     onClick={submitHandler}
                   >
-                    <button className="flex gap-x-2 justify-center items-center h-5 w-30 bg-blue-600 p-2 rounded-xl text-white font-bold">
+                    <button className="flex gap-x-2 justify-center items-center h-5 lg:w-30 w-full sm:w-30 bg-blue-600 p-2 rounded-xl text-white font-bold">
                       Submit
                     </button>
                   </div>

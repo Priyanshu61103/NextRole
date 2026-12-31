@@ -11,16 +11,16 @@ const Filter = () => {
   const [salary, setSalary] = useState(filterButton.payload.salary);
 
   return (
-    <div className="flex gap-x-10">
+    <div className="flex flex-col lg:flex-row gap-4 lg:gap-x-10 w-full lg:w-auto px-4 sm:px-6 lg:px-0">
       <div
-        className="h-fit w-120 rounded-2xl border-2 border-blue-500 ml-15 p-10"
+        className="h-fit w-full lg:w-120 rounded-2xl border-2 border-blue-500 ml-0 lg:ml-15 p-4 sm:p-6 lg:p-10"
         style={{ backgroundColor: "rgb(20,20,20)" }}
       >
         <div className="flex justify-center">
           <h1 className="text-xl text-gray-300 font-semibold">Filters</h1>
         </div>
         <div>
-          <div className="m-10">
+          <div className="my-4 lg:m-10">
             <label htmlFor="profile" className="text-lg text-gray-300">
               Profile
             </label>
@@ -40,7 +40,7 @@ const Filter = () => {
                 dispatch(setFilterButton(filterData));
               }}
               value={profile}
-              className="p-2 border-2 border-blue-400 outline-0 text-gray-200 font-semibold"
+              className="w-full lg:w-auto p-2 border-2 border-blue-400 outline-0 text-gray-200 font-semibold"
             >
               <option
                 className="text-blue-600 font-semibold bg-[rgb(25,25,25)]"
@@ -453,7 +453,7 @@ const Filter = () => {
             </select>
           </div>
 
-          <div className="m-10">
+          <div className="my-4 lg:m-10">
             <label htmlFor="location" className="text-lg text-gray-300 mb-2">
               Location
             </label>
@@ -473,7 +473,7 @@ const Filter = () => {
                 dispatch(setFilterButton(filterData));
               }}
               value={location}
-              className="min-w-72 p-2 border-2 border-blue-400 outline-0 text-gray-300 font-semibold"
+              className="w-full lg:w-auto lg:min-w-72 p-2 border-2 border-blue-400 outline-0 text-gray-300 font-semibold"
             >
               <option
                 className="text-blue-600 font-semibold bg-[rgb(25,25,25)]"
@@ -1030,7 +1030,7 @@ const Filter = () => {
             </select>
           </div>
 
-          <div className="m-10">
+          <div className="my-4 lg:m-10">
             <label htmlFor="experience" className="text-lg text-gray-300 mb-2">
               Years of Experience
             </label>
@@ -1050,7 +1050,7 @@ const Filter = () => {
                 dispatch(setFilterButton(filterData));
               }}
               value={experience}
-              className="p-2 min-w-72 border-2 border-blue-400 outline-0 text-gray-300 font-semibold pl-5"
+              className="p-2 w-full lg:w-auto lg:min-w-72 border-2 border-blue-400 outline-0 text-gray-300 font-semibold pl-5"
             >
               <option
                 value=""
@@ -1103,9 +1103,9 @@ const Filter = () => {
             </select>
           </div>
 
-          <div className="m-10">
+          <div className="my-4 lg:m-10">
             <label
-              className="text-lg text-gray-300 mr-10 mb-2"
+              className="text-lg text-gray-300 lg:mr-10 mb-2"
               htmlFor="salary"
             >
               Annual Salary (in lakhs)
@@ -1117,7 +1117,7 @@ const Filter = () => {
               id="salary"
               value={salary}
               list="markers"
-              className="w-60"
+              className="w-full lg:w-60"
               onChange={(event) => {
                 console.log(event.target.value);
                 setSalary(event.target.value);
@@ -1133,7 +1133,7 @@ const Filter = () => {
             <datalist
               id="markers"
               name="markers"
-              className="w-60 flex justify-between"
+              className="w-full lg:w-60 flex justify-between"
             >
               <option value="0" label="0"></option>
               <option value="20" label="20"></option>

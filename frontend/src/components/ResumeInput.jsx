@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setResumeInputButton } from "../utils/redux/slice/ResumeInputButtonSlice/resumeInputButtonSlice";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -10,7 +10,7 @@ const ResumeInput = () => {
   const [positionTitle, setPositionTitle] = useState("");
   const [positionDescription, setPositionDescription] = useState("");
   const [targetCompany, setTargetCompany] = useState(
-    "--select target company--",
+    "--select-target-company--"
   );
   const [resume, setResume] = useState("");
   const [positionTitleValidity, setPositionTitleValidity] = useState(true);
@@ -21,36 +21,36 @@ const ResumeInput = () => {
   const [selectOpen, setSelectOpen] = useState(false);
   const navigate = useNavigate();
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-  const resumeInputButton = useSelector(
-    (state) => state.resumeInputButton.value,
-  );
   const dispatch = useDispatch();
 
   const submitHandler = async (event) => {
     try {
       event.preventDefault();
-      if (positionTitle == "") {
+      if (positionTitle.trim() === "") {
         setPositionTitleValidity(false);
         return;
       }
-      if (positionDescription == "") {
+      if (positionDescription.trim() === "") {
         setPositionDescriptionValidity(false);
         return;
       }
-      if (targetCompany == "--select target company--") {
+      if (
+        targetCompany === "--select-target-company--" ||
+        targetCompany === ""
+      ) {
         setTargetCompanyValidity(false);
         return;
       }
-      if (resume == "") {
+      if (!resume) {
         setResumeValidity(false);
         return;
       }
 
       const formData = new FormData();
       formData.append("userName", localStorage.getItem("userName"));
-      formData.append("type", positionType);
-      formData.append("title", positionTitle);
-      formData.append("description", positionDescription);
+      formData.append("mode", positionType);
+      formData.append("positionTitle", positionTitle);
+      formData.append("positionDescription", positionDescription);
       formData.append("targetCompany", targetCompany);
       formData.append("resume", resume);
 
@@ -64,10 +64,10 @@ const ResumeInput = () => {
         toast.error("Internal Server Error");
         return;
       }
-      
+
       const data = await response.json();
       if (data.success) {
-        navigate(`/ai-interview/${data.result._id}`);
+        navigate(`/ai-interview-room/${data.sessionId}`);
       }
     } catch (error) {
       toast.error("Internal Server Error");
@@ -76,157 +76,183 @@ const ResumeInput = () => {
   };
 
   return (
-    <div className="w-screen rounded-2xl flex justify-center">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/10 overflow-y-auto">
       <div
-        className="h-155 w-120 border-4 border-blue-500 rounded-2xl p-4"
+        className="w-full max-w-lg my-4 sm:my-0 max-h-[85dvh] sm:max-h-[90vh] overflow-y-auto border-2 sm:border-4 border-blue-500 rounded-2xl p-3.5 sm:p-6 text-white shadow-2xl"
         style={{ backgroundColor: "rgb(25,25,25)" }}
       >
-        <form>
-          <div className="flex justify-around">
-            <div className="flex gap-x-10">
+        <form onSubmit={submitHandler} className="space-y-3 sm:space-y-4">
+          {/* Header: Toggle + Close Button */}
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <div className="flex flex-1 gap-2 min-w-0">
               <button
+                type="button"
                 className={
                   positionType === "job"
-                    ? "p-2 bg-blue-500 rounded-2xl font-bold text-lg w-40"
-                    : "p-1 border-2 border-blue-500 rounded-2xl w-40"
+                    ? "flex-1 py-1.5 sm:py-2 px-2 sm:px-3 bg-blue-500 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-colors cursor-pointer"
+                    : "flex-1 py-1.5 sm:py-2 px-2 sm:px-3 border-2 border-blue-500 rounded-xl sm:rounded-2xl text-sm sm:text-base font-medium hover:bg-blue-500/10 transition-colors cursor-pointer"
                 }
-                onClick={(event) => {
-                  event.preventDefault();
-                  setPositionType("job");
-                }}
+                onClick={() => setPositionType("job")}
               >
                 Job
               </button>
               <button
+                type="button"
                 className={
                   positionType === "internship"
-                    ? "p-2 bg-blue-500 font-bold text-lg rounded-2xl w-40"
-                    : "p-1 border-2 border-blue-500 rounded-2xl w-40"
+                    ? "flex-1 py-1.5 sm:py-2 px-2 sm:px-3 bg-blue-500 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-colors cursor-pointer"
+                    : "flex-1 py-1.5 sm:py-2 px-2 sm:px-3 border-2 border-blue-500 rounded-xl sm:rounded-2xl text-sm sm:text-base font-medium hover:bg-blue-500/10 transition-colors cursor-pointer"
                 }
-                onClick={(event) => {
-                  event.preventDefault();
-                  setPositionType("internship");
-                }}
+                onClick={() => setPositionType("internship")}
               >
                 Internship
               </button>
             </div>
-            <div className="mt-2">
-              <X onClick={() => dispatch(setResumeInputButton())} />
-            </div>
+            <button
+              type="button"
+              onClick={() => dispatch(setResumeInputButton())}
+              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              aria-label="Close"
+            >
+              <X size={20} />
+            </button>
           </div>
-          <div className="w-100 m-2 mt-4">
-            <label htmlFor="positionTitle" className="font-bold m-2">
+
+          {/* Position Title */}
+          <div className="w-full">
+            <label
+              htmlFor="positionTitle"
+              className="block font-bold text-xs sm:text-base mb-1"
+            >
               {positionType === "job" ? "Job Title" : "Internship Title"}
             </label>
             <input
               type="text"
               id="positionTitle"
+              value={positionTitle}
               onChange={(event) => {
                 setPositionTitle(event.target.value);
                 setPositionTitleValidity(true);
               }}
               className={
                 positionTitleValidity
-                  ? "border-4 border-blue-600 rounded-2xl p-2 m-2 mb-1 w-100 outline-0"
-                  : "border-4 border-red-600 rounded-2xl p-2 m-2 mb-1 w-100 outline-0"
+                  ? "w-full border-2 sm:border-4 border-blue-600 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 outline-0 bg-transparent text-sm sm:text-base"
+                  : "w-full border-2 sm:border-4 border-red-600 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 outline-0 bg-transparent text-sm sm:text-base"
               }
             />
-            <p className="text-xs text-red-600 ml-5">
-              {!positionTitleValidity
-                ? positionType == "job"
+            {!positionTitleValidity && (
+              <p className="text-xs text-red-500 mt-1 ml-1">
+                {positionType === "job"
                   ? "Job Title is Missing"
-                  : "Internship Title is Missing"
-                : ""}
-            </p>
+                  : "Internship Title is Missing"}
+              </p>
+            )}
           </div>
-          <div className="w-100 h-40 m-2">
-            <label htmlFor="positionDescription" className="font-bold m-2">
+
+          {/* Position Description */}
+          <div className="w-full">
+            <label
+              htmlFor="positionDescription"
+              className="block font-bold text-xs sm:text-base mb-1"
+            >
               {positionType === "job"
                 ? "Job Description"
                 : "Internship Description"}
             </label>
             <textarea
-              type="text"
               id="positionDescription"
+              value={positionDescription}
+              rows={3}
               onChange={(event) => {
                 setPositionDescription(event.target.value);
                 setPositionDescriptionValidity(true);
               }}
               className={
                 positionDescriptionValidity
-                  ? "border-4 border-blue-600 h-30 rounded-2xl p-2 m-2 mb-0 w-100 outline-0"
-                  : "border-4 h-30 border-red-600 rounded-2xl p-2 m-2 mb-0 w-100 outline-0"
+                  ? "w-full border-2 sm:border-4 border-blue-600 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 outline-0 bg-transparent text-sm sm:text-base resize-none"
+                  : "w-full border-2 sm:border-4 border-red-600 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 outline-0 bg-transparent text-sm sm:text-base resize-none"
               }
             />
             {!positionDescriptionValidity && (
-              <p className="text-xs text-red-600 ml-5">
-                {positionType == "job"
+              <p className="text-xs text-red-500 mt-1 ml-1">
+                {positionType === "job"
                   ? "Job Description is Missing"
                   : "Internship Description is Missing"}
               </p>
             )}
           </div>
-          <div className="w-100 h-20 m-2 mt-4">
-            <label htmlFor="target-company" className="font-bold m-2">
+
+          {/* Target Company */}
+          <div className="w-full">
+            <label
+              htmlFor="target-company"
+              className="block font-bold text-xs sm:text-base mb-1"
+            >
               Target Company
             </label>
             <select
               id="target-company"
+              value={targetCompany}
               className={
                 targetCompanyValidity
                   ? selectOpen
-                    ? "border-4 border-blue-600 p-2 m-2 mb-0 rounded-2xl rounded-b-none w-100 outline-0"
-                    : "border-4 border-blue-600 p-2 m-2 mb-0 rounded-2xl w-100 outline-0"
-                  : "border-4 border-red-600 p-2 m-2 rounded-2xl mb-0 w-100 outline-0"
+                    ? "w-full border-2 sm:border-4 border-blue-600 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl rounded-b-none outline-0 bg-[rgb(25,25,25)] text-sm sm:text-base"
+                    : "w-full border-2 sm:border-4 border-blue-600 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl outline-0 bg-[rgb(25,25,25)] text-sm sm:text-base"
+                  : "w-full border-2 sm:border-4 border-red-600 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl outline-0 bg-[rgb(25,25,25)] text-sm sm:text-base"
               }
-              onClick={() => {
-                setSelectOpen(!selectOpen);
+              onClick={() => setSelectOpen(!selectOpen)}
+              onBlur={() => setSelectOpen(false)}
+              onChange={(event) => {
+                setTargetCompany(event.target.value);
+                setTargetCompanyValidity(true);
               }}
-              onChange={(event) => setTargetCompany(event.target.value)}
             >
               <option
                 value="--select-target-company--"
-                className="bg-[rgb(25,25,25)] text-white text-center font-bold"
+                className="bg-[rgb(25,25,25)] text-white font-bold"
               >
                 --Select Target Company--
               </option>
               <option
                 value="service-based"
-                className="bg-[rgb(25,25,25)] text-white text-center font-bold"
+                className="bg-[rgb(25,25,25)] text-white font-bold"
               >
                 Service Based Companies
               </option>
               <option
                 value="product-based"
-                className="bg-[rgb(25,25,25)] text-white text-center font-bold"
+                className="bg-[rgb(25,25,25)] text-white font-bold"
               >
                 Product Based Companies
               </option>
               <option
                 value="startup"
-                className="bg-[rgb(25,25,25)] text-white text-center font-bold"
+                className="bg-[rgb(25,25,25)] text-white font-bold"
               >
                 Startup
               </option>
             </select>
+            {!targetCompanyValidity && (
+              <p className="text-xs text-red-500 mt-1 ml-1">
+                Please Select Target Company
+              </p>
+            )}
           </div>
-          {!targetCompanyValidity && (
-            <p className="text-xs text-red-600 ml-5">
-              Please Select Target Company
-            </p>
-          )}
-          <div className="w-100 m-2 mb-1">
-            <div className="font-bold m-4 mb-0">Upload Resume</div>
+
+          {/* Upload Resume */}
+          <div className="w-full">
+            <div className="font-bold text-xs sm:text-base mb-1">
+              Upload Resume
+            </div>
             <label
               htmlFor="uploadResume"
               className={
                 resumeValidity
-                  ? "bg-blue-600 rounded-2xl p-1 m-2 mb-1 flex justify-center items-center w-100"
-                  : "bg-red-600 rounded-2xl p-1 m-2 mb-1 flex justify-center items-center w-100"
+                  ? "w-full bg-blue-600 hover:bg-blue-500 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 px-3 flex justify-center items-center font-semibold text-sm sm:text-base cursor-pointer transition-colors truncate"
+                  : "w-full bg-red-600 hover:bg-red-500 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 px-3 flex justify-center items-center font-semibold text-sm sm:text-base cursor-pointer transition-colors truncate"
               }
             >
-              Upload
+              {resume ? resume.name : "Upload"}
             </label>
             <input
               type="file"
@@ -237,15 +263,19 @@ const ResumeInput = () => {
                 setResumeValidity(true);
               }}
             />
-            {!resumeValidity ? (
-              <p className="text-xs text-red-600 ml-5">Resume is Missing</p>
-            ) : (
-              <p className="text-xs text-red-600 ml-5 mb-6"></p>
+            {!resumeValidity && (
+              <p className="text-xs text-red-500 mt-1 ml-1">
+                Resume is Missing
+              </p>
             )}
           </div>
 
-          <div className="w-full flex justify-center" onClick={submitHandler}>
-            <button className="bg-blue-700 p-2 w-50 font-bold flex justify-center items-center rounded-2xl">
+          {/* Submit */}
+          <div className="w-full flex justify-center pt-1">
+            <button
+              type="submit"
+              className="w-full sm:w-52 bg-blue-700 hover:bg-blue-600 py-2 sm:py-2.5 px-4 font-bold flex justify-center items-center rounded-xl sm:rounded-2xl text-sm sm:text-base transition-colors cursor-pointer"
+            >
               Submit
             </button>
           </div>

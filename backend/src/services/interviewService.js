@@ -6,7 +6,7 @@ const groq = new Groq({
 
 const model = "openai/gpt-oss-120b";
 
-// onToken is the callback function which is teling ki user ki taraf se koi reply aaya he withthe help of socket.io
+// onToken is the callback function which is teling ki user ki taraf se koi reply aaya he with the help of socket.io
 export async function streamingInterviewMessages(messages, onToken) {
   // Apne messages se kewal role , content use kar liya not using createdAt , updatedAt from it
   const formattedMessages = messages.map((data) => ({
@@ -66,6 +66,7 @@ export async function evaluateInterview(
       Return ONLY valid JSON in this exact format:
       {
       "score": <number from 1 to 10>,
+      "summary":"2-3 concise sentences summarizing the candidate's overall performance, technical depth, and communication.",
       "strengths": ["specific strength 1", "specific strength 2"],
       "pointsToImprove": ["actionable improvement 1", "actionable improvement 2"]
       }`,
@@ -73,9 +74,11 @@ export async function evaluateInterview(
        role:"user",
        content:transcript 
     }],
-    "response_format":{"type":"json-object"}
+    stream: false,
+    "response_format":{"type":"json_object"}
   });
 
   const rawContent = response.choices[0].message.content;
+  console.log(rawContent);
   return JSON.parse(rawContent);
 }

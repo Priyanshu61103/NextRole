@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import Testimonials from "../components/Testimonials";
 import Footer from "../components/Footer";
-import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowBigRight, Edit2, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Edit2, X } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { setProfileData } from "../utils/redux/slice/profileDataSlice/profileDataSlice";
 import ProfileTab from "../components/ProfileTab";
 import Host from "../components/Host";
 import { toast } from "react-toastify";
+import AIFeature from "../components/AIFeature";
 
 const RecruiterEditProfile = () => {
   const profileData = useSelector((state) => state.profileData.value);
@@ -33,7 +34,6 @@ const RecruiterEditProfile = () => {
     useState(true);
   const [firstNameValidity, setFirstNameValidity] = useState(true);
   const [lastNameValidity, setLastNameValidity] = useState(true);
-  const [resumeValidity, setResumeValidity] = useState(true);
   const [companyNameValidity, setCompanyNameValidity] = useState(true);
   const [companyLocationValidity, SetCompanyLocationValidity] = useState(true);
   const [companyWebsiteValidity, setCompanyWebsiteValidity] = useState(true);
@@ -42,6 +42,8 @@ const RecruiterEditProfile = () => {
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const isDimmed = hostSwitch == "on" || button == "on";
 
   const checkValidity = () => {
     try {
@@ -134,6 +136,7 @@ const RecruiterEditProfile = () => {
       return;
     }
   };
+
   const fetchUserData = async () => {
     try {
       const response = await fetch(`${VITE_BACKEND_URL}/fetch-user-data`, {
@@ -158,7 +161,7 @@ const RecruiterEditProfile = () => {
         setUser(data.result.user);
         setUserName(data.result.userName);
         setCompanyName(data.result.companyName);
-        setCompanyLocation(data.result.companyLocation);
+        SetCompanyLocation(data.result.companyLocation);
         setCompanyWebsite(data.result.companyWebsite);
         setProfilePhoto(data.result.profilePhoto);
         setCoverPhoto(data.result.coverPhoto);
@@ -194,33 +197,29 @@ const RecruiterEditProfile = () => {
       setMobileNumber(profileData.payload.mobileNumber);
     }
   }, []);
+
   return (
     <div
-      className={
-        !profileTab ? "h-fit w-full text-white" : "h-fit w-full text-white"
-      }
+      className="h-fit min-h-screen w-full overflow-x-hidden text-white"
       style={{ backgroundColor: "rgb(25,25,25)" }}
     >
       <Navbar />
       {hostSwitch == "on" && <Host />}
+      {button == "on" && <AIFeature />}
+      {profileTab && <ProfileTab />}
+
       <div
-        className={
-          hostSwitch == "on"
-            ? button == "on"
-              ? "relative bottom-110 opacity-25 z-10"
-              : "relative bottom-60 opacity-25 z-10"
-            : button == "on"
-              ? "relative bottom-50 z-10 opacity-25"
-              : "opacity-100 z-10"
-        }
+        className={`${
+          isDimmed ? "opacity-25 pointer-events-none" : "opacity-100"
+        } transition-opacity z-10 py-6 lg:py-10`}
       >
-        <div className="flex justify-center">
-          <div className="w-250 h-fit border-2 border-blue-600 rounded-2xl p-10">
+        <div className="flex justify-center px-4 sm:px-6 lg:px-0">
+          <div className="w-full max-w-250 lg:w-250 h-fit border-2 border-blue-600 rounded-2xl p-4 sm:p-6 lg:p-10">
             <div>
-              <h1 className="text-3xl font-bold text-blue-600 text-center">
+              <h1 className="text-2xl sm:text-3xl font-bold text-blue-600 text-center">
                 Edit Profile
               </h1>
-              <h2 className="text-xs lg:text-sm text-gray-400 text-center mb-10">
+              <h2 className="text-xs lg:text-sm text-gray-400 text-center mb-6 lg:mb-10">
                 Please Edit Your Profile Details and get Ahead with NextRole
               </h2>
             </div>
@@ -228,10 +227,10 @@ const RecruiterEditProfile = () => {
               <div>
                 <form
                   action=""
-                  className="flex flex-wrap gap-x-28 gap-y-8 justify-center"
+                  className="flex flex-wrap gap-x-6 lg:gap-x-28 gap-y-6 lg:gap-y-8 justify-center"
                   encType="multipart/form-data"
                 >
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="firstName"
                       className="font-semibold text-gray-400"
@@ -243,8 +242,8 @@ const RecruiterEditProfile = () => {
                       id="firstName"
                       className={
                         firstNameValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={firstName}
                       onChange={(event) => {
@@ -254,7 +253,7 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="lastName"
                       className="font-semibold text-gray-400"
@@ -266,8 +265,8 @@ const RecruiterEditProfile = () => {
                       id="lastName"
                       className={
                         lastNameValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={lastName}
                       onChange={(event) => {
@@ -277,7 +276,7 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="emailId"
                       className="font-semibold text-gray-400"
@@ -287,12 +286,13 @@ const RecruiterEditProfile = () => {
                     <input
                       type="email"
                       id="emailId"
-                      className="w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
+                      readOnly
+                      className="w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
                       value={email}
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="username"
                       className="font-semibold text-gray-400"
@@ -300,14 +300,15 @@ const RecruiterEditProfile = () => {
                       Username
                     </label>
                     <input
-                      type="username"
-                      id="mobile"
+                      type="text"
+                      id="username"
+                      readOnly
                       value={userName}
-                      className="w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
+                      className="w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="user"
                       className="font-semibold text-gray-400"
@@ -317,12 +318,13 @@ const RecruiterEditProfile = () => {
                     <input
                       type="text"
                       id="user"
-                      className="w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
+                      readOnly
+                      className="w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none opacity-50"
                       value={user}
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="mobile"
                       className="font-semibold text-gray-400"
@@ -334,8 +336,8 @@ const RecruiterEditProfile = () => {
                       id="mobile"
                       className={
                         mobileNumberValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={mobileNumber}
                       onChange={(event) => {
@@ -345,7 +347,7 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="companyName"
                       className="font-semibold text-gray-400"
@@ -357,8 +359,8 @@ const RecruiterEditProfile = () => {
                       id="companyName"
                       className={
                         companyNameValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={companyName}
                       onChange={(event) => {
@@ -368,7 +370,7 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="companyWebsite"
                       className="font-semibold text-gray-400"
@@ -380,8 +382,8 @@ const RecruiterEditProfile = () => {
                       id="companyWebsite"
                       className={
                         companyWebsiteValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={companyWebsite}
                       onChange={(event) => {
@@ -391,7 +393,7 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="companyLocation"
                       className="font-semibold text-gray-400"
@@ -403,8 +405,8 @@ const RecruiterEditProfile = () => {
                       id="companyLocation"
                       className={
                         companyLocationValidity
-                          ? "w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={companyLocation}
                       onChange={(event) => {
@@ -414,17 +416,15 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="h-10 w-80 flex flex-wrap gap-2">
-                    <div className="w-80 flex gap-x-1 mt-5">
+                  <div className="h-auto lg:h-10 w-full sm:w-80 flex flex-wrap gap-2">
+                    <div className="w-full sm:w-80 flex flex-wrap sm:flex-nowrap gap-3 sm:gap-x-1 mt-5">
                       <div className="w-40 flex flex-wrap gap-2">
                         <p className="font-semibold text-gray-400">
                           Profile Photo
                         </p>
                         <label
                           htmlFor="profilePhoto"
-                          className={
-                            "flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer relative right-1 outline-none"
-                          }
+                          className="flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer lg:relative lg:right-1 outline-none"
                         >
                           Select File
                         </label>
@@ -444,9 +444,7 @@ const RecruiterEditProfile = () => {
                         </p>
                         <label
                           htmlFor="coverPhoto"
-                          className={
-                            "flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer relative right-1 outline-none"
-                          }
+                          className="flex justify-center items-center bg-blue-500 rounded-xl h-10 w-30 p-2 text-white border-2 border-black font-semibold mt-1 cursor-pointer lg:relative lg:right-1 outline-none"
                         >
                           Select File
                         </label>
@@ -461,7 +459,8 @@ const RecruiterEditProfile = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="w-80 flex flex-wrap gap-2">
+
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="summary"
                       className="font-semibold text-gray-400"
@@ -469,14 +468,13 @@ const RecruiterEditProfile = () => {
                       Summary
                     </label>
                     <textarea
-                      type="text"
                       id="summary"
                       rows="8"
                       cols="80"
                       className={
                         summaryValidity
-                          ? "border-2 border-blue-500 outline-none rounded-lg p-2"
-                          : "w-80 border-2 border-red-500 outline-none rounded-lg p-2"
+                          ? "w-full border-2 border-blue-500 outline-none rounded-lg p-2"
+                          : "w-full sm:w-80 border-2 border-red-500 outline-none rounded-lg p-2"
                       }
                       value={summary}
                       onChange={(event) => {
@@ -486,14 +484,14 @@ const RecruiterEditProfile = () => {
                     ></textarea>
                   </div>
 
-                  <div className="w-80 flex flex-wrap gap-2">
+                  <div className="w-full sm:w-80 flex flex-wrap gap-2">
                     <label
                       htmlFor="targetRoles"
                       className="font-semibold text-gray-400"
                     >
                       Target Roles
                     </label>
-                    <div className="h-40 w-80 flex gap-1 flex-wrap rounded-xl border-2 border-blue-500 p-2 outline-none">
+                    <div className="h-40 w-full sm:w-80 flex gap-1 flex-wrap rounded-xl border-2 border-blue-500 p-2 outline-none">
                       {targetRolesArray &&
                         targetRolesArray.map((itr, index) => (
                           <div
@@ -506,10 +504,11 @@ const RecruiterEditProfile = () => {
                                 event.preventDefault();
                                 setTargetRolesArrayValidity(true);
                                 const arr = targetRolesArray.filter(
-                                  (it) => it != itr,
+                                  (it) => it != itr
                                 );
                                 setTargetRolesArray(arr);
                               }}
+                              className="cursor-pointer"
                             >
                               <X size={12} />
                             </div>
@@ -521,8 +520,8 @@ const RecruiterEditProfile = () => {
                       id="targetRoles"
                       className={
                         targetRolesArrayValidity
-                          ? "h-10 w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
-                          : "h-10 w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
+                          ? "h-10 w-full sm:w-80 border-2 border-blue-500 rounded-lg p-2 outline-none"
+                          : "h-10 w-full sm:w-80 border-2 border-red-500 rounded-lg p-2 outline-none"
                       }
                       value={targetRole}
                       onChange={(event) => setTargetRole(event.target.value)}
@@ -539,10 +538,11 @@ const RecruiterEditProfile = () => {
                     />
                   </div>
 
-                  <div className="w-160 flex flex-col flex-wrap gap-2 justify-end items-end">
+                  <div className="w-full lg:w-160 flex flex-col flex-wrap gap-2 justify-end items-center sm:items-end">
                     <button
+                      type="button"
                       onClick={submitHandler}
-                      className="h-10 w-40 flex justify-center outline-none gap-x-4 items-center font-semibold text-white bg-blue-600 rounded-full p-2"
+                      className="h-10 w-full max-w-40 lg:w-40 flex justify-center outline-none gap-x-4 items-center font-semibold text-white bg-blue-600 rounded-full p-2 cursor-pointer"
                     >
                       <Edit2 />
                       Edit
@@ -554,25 +554,9 @@ const RecruiterEditProfile = () => {
           </div>
         </div>
       </div>
-      {profileTab && (
-        <div
-          className={
-            hostSwitch == "on"
-              ? button == "on"
-                ? "flex justify-end z-100 relative bottom-375 right-5"
-                : "flex justify-end z-100 relative bottom-325 right-5"
-              : button == "on"
-                ? "flex justify-end z-100 relative bottom-315 right-5"
-                : "flex justify-end z-100 relative bottom-265 right-5"
-          }
-        >
-          <ProfileTab />
-        </div>
-      )}
-      <div className={profileTab ? "relative bottom-80" : "relative bottom-0"}>
-        <Testimonials />
-        <Footer />
-      </div>
+
+      <Testimonials />
+      <Footer />
     </div>
   );
 };

@@ -30,6 +30,7 @@ import CreatePassword from "./pages/CreatePassword.jsx";
 import Apply from "./pages/Apply.jsx";
 import MyApplications from "./pages/MyApplications.jsx";
 import ApplicationDetails from "./pages/ApplicationDetails.jsx";
+import ScoreInterview from "./pages/ScoreInterview.jsx";
 
 const App = () => {
   return (
@@ -53,7 +54,7 @@ const App = () => {
           <Route path="/resume" element={<Protected><Resume /></Protected>}></Route>
           <Route path="/jobhost" element={<Protected><Jobs2 /></Protected>}></Route>
           <Route path="/internshiphost" element={<Protected><Internships2 /></Protected>}></Route>
-          <Route path="/aiinterview/:id" element={<Protected><Interview /></Protected>}></Route>
+          <Route path="/ai-interview" element={<Protected><Interview /></Protected>}></Route>
           <Route path="/jobdetails" element={<Protected><JobDetails /></Protected>}></Route>
           <Route
             path="/internshipdetails"
@@ -67,11 +68,13 @@ const App = () => {
           <Route path="/recruiter-profile" element={<RecruiterProfilePage/>}></Route>
           <Route path="/candidate-edit-profile" element={<StudentEditProfile/>}></Route>
           <Route path="/recruiter-edit-profile" element={<RecruiterEditProfile/>}></Route> 
-          <Route path="/ai-interview" element={<InterviewRoom/>}></Route>
+          {/* /ai-interview-room/:id */}
+          <Route path="/ai-interview-room/:sessionId" element={<InterviewRoom/>}></Route>
           <Route path="/create-password" element = {<CreatePassword/>}></Route>
           <Route path="/apply/:id" element = {<Apply/>}></Route>
           <Route path="/my-applications" element= {<MyApplications/>}></Route>
           <Route path="/application-details/:id" element={<ApplicationDetails/>}></Route>
+          <Route path="/score-interview" element={<ScoreInterview/>}></Route>
         </Routes>
       </Router>
     </Provider>

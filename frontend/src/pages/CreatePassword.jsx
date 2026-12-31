@@ -69,15 +69,15 @@ const CreatePassword = () => {
   }
 
   return (
-    <div className="min-w-screen min-h-screen flex justify-center items-center bg-[url(../job.png)] bg-cover">
-      <div className="h-fit w-100 bg-white rounded-2xl p-4">
+    <div className="w-full lg:min-w-screen min-h-screen overflow-x-hidden px-4 py-8 lg:p-0 flex justify-center items-center bg-[url(../job.png)] bg-cover">
+      <div className="h-fit w-full max-w-100 lg:w-100 bg-white rounded-2xl p-4">
         <div className="text-center">
           <h1 className="font-bold text-md lg:text-lg">Create Password</h1>
           <p className="text-xs lg:text-sm text-gray-600">
             Please create a password for your account
           </p>
-          <div className="flex justify-center items-center">
-            <div className="my-4">
+          <div className="flex justify-center items-center w-full">
+            <div className="my-4 w-full lg:w-auto">
               <h1
                 htmlFor="password"
                 className="font-semibold text-xs lg:text-sm mb-1 flex justify-start"
@@ -85,7 +85,7 @@ const CreatePassword = () => {
                 Password
               </h1>
               <div
-                className="flex lg:w-80 w-64 border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
+                className="flex lg:w-80 w-full border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
                 style={
                   passwordValidity == ""
                     ? { border: "2px solid gray" }
@@ -96,7 +96,7 @@ const CreatePassword = () => {
                   <input
                     type="password"
                     placeholder="Enter your password"
-                    className="w-76 outline-none placeholder:text-xs lg:text-sm"
+                    className="w-full min-w-0 lg:w-76 outline-none placeholder:text-xs lg:text-sm"
                     id="password"
                     onChange={(event) => {
                       setPasswordValidity("");
@@ -107,7 +107,7 @@ const CreatePassword = () => {
                   <input
                     type="text"
                     placeholder="Create a password"
-                    className="w-76 outline-none placeholder:text-sm"
+                    className="w-full min-w-0 lg:w-76 outline-none placeholder:text-sm"
                     id="password"
                     onChange={(event) => {
                       setPasswordValidity("");
@@ -131,7 +131,7 @@ const CreatePassword = () => {
                   Confirm Password
                 </h1>
                 <div
-                  className="flex lg:w-80 w-64 border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
+                  className="flex lg:w-80 w-full border-2 p-2 rounded-lg border-gray-200 justify-between items-center"
                   style={
                     confirmPasswordValidity == ""
                       ? { border: "2px solid gray" }
@@ -142,7 +142,7 @@ const CreatePassword = () => {
                     <input
                       type="password"
                       placeholder="Confirm your password"
-                      className="w-76 outline-none placeholder:text-xs lg:text-sm"
+                      className="w-full min-w-0 lg:w-76 outline-none placeholder:text-xs lg:text-sm"
                       id="confirm-password"
                       onChange={(event) => {
                         setConfirmPasswordValidity("");
@@ -153,7 +153,7 @@ const CreatePassword = () => {
                     <input
                       type="text"
                       placeholder="Confirm your password"
-                      className="w-76 outline-none placeholder:text-sm"
+                      className="w-full min-w-0 lg:w-76 outline-none placeholder:text-sm"
                       id="confirm-password"
                       onChange={(event) => {
                         setConfirmPasswordValidity("");
@@ -175,7 +175,7 @@ const CreatePassword = () => {
 
           <button
             onClick={submitHandler}
-            className="bg-black text-white font-semibold p-2 w-70 rounded-2xl"
+            className="bg-black text-white font-semibold p-2 w-full max-w-70 lg:w-70 rounded-2xl"
           >
             Submit
           </button>
