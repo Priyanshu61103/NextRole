@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { Menu, X } from "lucide-react";
-import { setHostSwitch } from "../utils/Redux/slice/hostSlice/hostSlice";
-import { setButton } from "../utils/Redux/slice/buttonSlice/buttonSlice";
+import { setHostSwitch } from "../utils/redux/slice/hostSlice/hostSlice";
+import { setButton } from "../utils/redux/slice/buttonSlice/buttonSlice";
 import ProfileTab from "./ProfileTab";
-import { setProfileTab } from "../utils/Redux/slice/profileTabSlice/profileTabSlice";
+import { setProfileTab } from "../utils/redux/slice/profileTabSlice/profileTabSlice";
 const Navbar = () => {
   const profileData = useSelector((state)=>state.profileData.value);
   const hostSwitch = useSelector((state) => state.hostSwitch.value);
