@@ -12,9 +12,13 @@ import { OAuth2Client } from "google-auth-library";
 
 
 const cookieOptions = {
+   // frontend can't change the cookie 
    httpOnly:true,
+   // cookie will only be sent to encrypted https:// connections
    secure:true,
-   sameSite:none,
+   // none means cookie is required as frontend and backend are on different domains
+   sameSite:"none",
+   //how long the cookie will stay saved on backend
    maxAge: 10 * 24 * 60 * 60 * 1000
 }
 export async function signUpVerificationController(req, resp) {
