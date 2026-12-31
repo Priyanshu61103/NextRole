@@ -10,6 +10,13 @@ import fs from "fs";
 import { recruiterModel } from "../models/recruiterModel.js";
 import { OAuth2Client } from "google-auth-library";
 
+
+const cookieOptions = {
+   httpOnly:true,
+   secure:true,
+   sameSite:none,
+   maxAge: 10 * 24 * 60 * 60 * 1000
+}
 export async function signUpVerificationController(req, resp) {
   try {
     const { auth } = req.body;
@@ -32,7 +39,7 @@ export async function signUpVerificationController(req, resp) {
     } else {
       const { email } = req.data;
       return resp.status(200).send({
-        message: "Google Auth Verifiation Successfull",
+        message: "Google Auth Verification Successfull",
         success: true,
         email,
       });
@@ -120,7 +127,7 @@ export async function saveProfileController(req, resp) {
                 error,
               });
 
-            return resp.status(200).send({
+            return resp.cookie("token", token, cookieOptions).status(200).send({
               message: "User Account Created",
               success: true,
               token,
@@ -152,7 +159,7 @@ export async function saveProfileController(req, resp) {
                 error,
               });
 
-            return resp.status(200).send({
+            return resp.cookie("token", token, cookieOptions).status(200).send({
               message: "User Account Created",
               success: true,
               token,
@@ -208,13 +215,13 @@ export async function loginVerificationController(req, resp) {
               },
               (error, token) => {
                 if (error)
-                  return resp.status(200).send({
+                  return resp.status(500).send({
                     message: "User Account Not Verified",
                     success: false,
                     error,
                   });
 
-                return resp.status(200).send({
+                return resp.cookie("token", token, cookieOptions).status(200).send({
                   message: "User Account Verified",
                   success: true,
                   payload,
@@ -238,13 +245,13 @@ export async function loginVerificationController(req, resp) {
             },
             (error, token) => {
               if (error)
-                return resp.status(200).send({
+                return resp.status(500).send({
                   message: "User Account Not Verified",
                   success: false,
                   error,
                 });
 
-              return resp.status(200).send({
+              return resp.cookie("token", token, cookieOptions).status(200).send({
                 message: "User Account Verified",
                 success: true,
                 payload,
@@ -294,12 +301,12 @@ export async function loginVerificationController(req, resp) {
               },
               (error, token) => {
                 if (error)
-                  return resp.status(200).send({
+                  return resp.status(500).send({
                     message: "User Account Not Verified",
                     success: false,
                   });
 
-                return resp.status(200).send({
+                return resp.cookie("token", token, cookieOptions).status(200).send({
                   message: "User Account Verified",
                   success: true,
                   payload,
@@ -322,12 +329,12 @@ export async function loginVerificationController(req, resp) {
               },
               (error, token) => {
                 if (error)
-                  return resp.status(200).send({
+                  return resp.status(500).send({
                     message: "User Account Not Verified",
                     success: false,
                   });
 
-                return resp.status(200).send({
+                return resp.cookie("token", token, cookieOptions).status(200).send({
                   message: "User Account Verified",
                   success: true,
                   payload,
