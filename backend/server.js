@@ -18,7 +18,6 @@ import { Server } from "socket.io";
 const app = express();
 const PORT = process.env.PORT;
 const httpServer = http.createServer(app);
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
