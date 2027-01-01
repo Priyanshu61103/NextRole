@@ -36,7 +36,8 @@ const io = new Server(httpServer,{
   cors:{
       credentials:true,
       origin:process.env.FRONTEND_URL,
-  }
+  },
+  transports: ["polling", "websocket"],
 });
 
 await dbConnection();

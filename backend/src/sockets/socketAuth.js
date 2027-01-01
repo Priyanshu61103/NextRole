@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 export function socketAuth(io){
     io.use(async(socket,next) => {
-        const cookieHeader = socket.handshake.headers.cookie || "";
+        const cookieHeader = socket.handshake.auth?.token || "";
         const headerArray = cookieHeader.split(";");
         const tokenInfo = headerArray.find((data)=>data.includes("token"));
         const token = tokenInfo.split("=")[1];
