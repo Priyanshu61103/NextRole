@@ -22,7 +22,7 @@ const InterviewHistory = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-interview-data/${localStorage.getItem("userName")}`,
+        `/api/fetch-interview-data/${localStorage.getItem("userName")}`,
         {
           method: "GET",
           credentials: "include",

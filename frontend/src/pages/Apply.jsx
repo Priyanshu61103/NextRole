@@ -52,7 +52,7 @@ const Apply = () => {
         hire: hire,
       };
 
-      const response = await fetch(`${VITE_BACKEND_URL}/apply/${id}`, {
+      const response = await fetch(`/api/apply/${id}`, {
         credentials: "include",
         method: "POST",
         body: JSON.stringify(applicantData),

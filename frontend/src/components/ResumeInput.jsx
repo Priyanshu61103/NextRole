@@ -54,7 +54,7 @@ const ResumeInput = () => {
       formData.append("targetCompany", targetCompany);
       formData.append("resume", resume);
 
-      const response = await fetch(`${VITE_BACKEND_URL}/ai-interview-data`, {
+      const response = await fetch(`/api/ai-interview-data`, {
         method: "POST",
         body: formData,
         credentials: "include",

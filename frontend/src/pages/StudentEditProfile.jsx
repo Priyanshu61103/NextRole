@@ -169,7 +169,7 @@ const StudentEditProfile = () => {
       formData.append("achievement", achievement);
       console.log(Object.fromEntries(formData));
 
-      const response = await fetch(`${VITE_BACKEND_URL}/update-profile-data`, {
+      const response = await fetch(`/api/update-profile-data`, {
         method: "PUT",
         body: formData,
         credentials: "include",
@@ -197,7 +197,7 @@ const StudentEditProfile = () => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/fetch-user-data`, {
+      const response = await fetch(`/api/fetch-user-data`, {
         method: "POST",
         body: JSON.stringify({
           userName: localStorage.getItem("userName"),

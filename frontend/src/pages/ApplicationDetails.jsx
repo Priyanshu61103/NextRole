@@ -20,7 +20,7 @@ const ApplicationDetails = () => {
   const applicationsHandler = async () => {
     try {
       const response = await fetch(
-        `${VITE_BACKEND_URL}/load-applicants/${details.payload._id}`,
+        `/api/load-applicants/${details.payload._id}`,
         {
           method: "GET",
           headers: {

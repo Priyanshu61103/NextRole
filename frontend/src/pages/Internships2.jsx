@@ -55,7 +55,7 @@ const Jobs2 = () => {
       formData.append("userName", localStorage.getItem("userName"));
       console.log(Object.fromEntries(formData));
       const response = await fetch(
-        `${VITE_BACKEND_URL}/add-internship-posting`,
+        `/api/add-internship-posting`,
         {
           method: "POST",
           body: formData,

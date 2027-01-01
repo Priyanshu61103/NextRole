@@ -54,7 +54,7 @@ const Jobs2 = () => {
       formData.append("imageFile", imageFile);
       formData.append("userName", localStorage.getItem("userName"));
       console.log(Object.fromEntries(formData));
-      const response = await fetch(`${VITE_BACKEND_URL}/add-job-posting`, {
+      const response = await fetch(`/api/add-job-posting`, {
         method: "POST",
         body: formData,
         credentials: "include",

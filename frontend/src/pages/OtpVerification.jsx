@@ -11,7 +11,7 @@ const OtpVerification = () => {
   const VITE_BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
   const submitHandler = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/otp-verification`, {
+      const response = await fetch(`/api/otp-verification`, {
         method: "POST",
         body: JSON.stringify(signUpData),
         headers: {

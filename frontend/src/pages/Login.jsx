@@ -15,7 +15,7 @@ const Login = () => {
   const googleAuthHandler = async (event) => {
     try {
       const token = event.credential;
-      const response = await fetch(`${VITE_BACKEND_URL}/login-verification`, {
+      const response = await fetch(`/api/login-verification`, {
         method: "POST",
         body: JSON.stringify({
           token,
@@ -119,7 +119,7 @@ const Login = () => {
         auth: "local",
         user: localStorage.getItem("user"),
       };
-      const response = await fetch(`${VITE_BACKEND_URL}/login-verification`, {
+      const response = await fetch(`/api/login-verification`, {
         method: "POST",
         body: JSON.stringify(loginData),
         headers: {

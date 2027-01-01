@@ -64,7 +64,7 @@ const StudentProfilePage = () => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/fetch-user-data`, {
+      const response = await fetch(`/api/fetch-user-data`, {
         method: "POST",
         body: JSON.stringify({
           userName: localStorage.getItem("userName"),
@@ -96,7 +96,7 @@ const StudentProfilePage = () => {
   const fetchUserDataById = async () => {
     try {
       const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-user-data-by-id`,
+        `/api/fetch-user-data-by-id`,
         {
           method: "POST",
           body: JSON.stringify({

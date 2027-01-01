@@ -39,7 +39,7 @@ const HeroSectionJobs = () => {
 
   const fetchJobData = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/fetch-job-data`, {
+      const response = await fetch(`/api/fetch-job-data`, {
         method: "POST",
         credentials: "include",
         body: JSON.stringify({ jobEligibility: {} }),

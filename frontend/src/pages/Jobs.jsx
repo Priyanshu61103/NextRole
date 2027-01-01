@@ -39,7 +39,7 @@ const Jobs = () => {
       if (experience != "") jobEligibility.experience = experience;
       if (ctc != "") jobEligibility.ctc = ctc;
       const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-job-data?page=${page}&limit=5`,
+        `/api/fetch-job-data?page=${page}&limit=5`,
         {
           method: "POST",
           body: JSON.stringify({ jobEligibility }),

@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/:path*",
-      "destination": "https://nextrole-iq7d.onrender.com/:path*"
+      "source": "/api/:path*",
+      "destination": "https://nextrole-iq7d.onrender.com/api/:path*"
     }
   ]
 }

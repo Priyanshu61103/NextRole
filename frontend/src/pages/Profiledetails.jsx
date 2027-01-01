@@ -171,7 +171,7 @@ const Profiledetails = () => {
         formData.append("user", signUpData.user);
       }
 
-      const response = await fetch(`${VITE_BACKEND_URL}/save-profile-details`, {
+      const response = await fetch(`/api/save-profile-details`, {
         method: "POST",
         body: formData,
       });

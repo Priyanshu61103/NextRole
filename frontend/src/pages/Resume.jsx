@@ -44,7 +44,7 @@ const Resume = () => {
       }
       const formData = new FormData();
       formData.append("resumeAnalysis", resumeAnalyzerData.resume);
-      const response = await fetch(`${VITE_BACKEND_URL}/analyze-resume`, {
+      const response = await fetch(`/api/analyze-resume`, {
         method: "POST",
         body: formData,
         credentials: "include",

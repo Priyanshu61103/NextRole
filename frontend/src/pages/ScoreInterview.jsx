@@ -34,7 +34,7 @@ const ScoreInterview = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-interview-score/${sessionId}`,
+        `/api/fetch-interview-score/${sessionId}`,
         {
           method: "GET",
           credentials: "include",

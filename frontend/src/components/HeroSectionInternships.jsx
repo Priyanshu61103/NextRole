@@ -37,7 +37,7 @@ const HeroSectionInternships = () => {
 
   const fetchInternshipData = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/fetch-internship-data`, {
+      const response = await fetch(`/api/fetch-internship-data`, {
         method: "POST",
         credentials: "include",
         body: JSON.stringify({ internshipEligibility: {} }),

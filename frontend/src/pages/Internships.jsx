@@ -39,7 +39,7 @@ const Internships = () => {
       if (experience != "") internshipEligibility.experience = experience;
       if (stipend != "") internshipEligibility.stipend = stipend;
       const response = await fetch(
-        `${VITE_BACKEND_URL}/fetch-internship-data?page=${page}&limit=5`,
+        `/api/fetch-internship-data?page=${page}&limit=5`,
         {
           method: "POST",
           body: JSON.stringify({ internshipEligibility }),

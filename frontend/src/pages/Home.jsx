@@ -12,7 +12,7 @@ const Home = () => {
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
   const fetchUserData = async () => {
     try {
-      const response = await fetch(`${VITE_BACKEND_URL}/fetch-user-data`, {
+      const response = await fetch(`/api/fetch-user-data`, {
         credentials: "include",
         method: "POST",
         body: JSON.stringify({

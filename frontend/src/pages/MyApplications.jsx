@@ -49,7 +49,7 @@ const MyApplications = () => {
           user,
         };
       }
-      const response = await fetch(`${VITE_BACKEND_URL}/load-applications`, {
+      const response = await fetch(`/api/load-applications`, {
         credentials: "include",
         method: "POST",
         body: JSON.stringify(applicationInfo),
