@@ -11,11 +11,17 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import Host from "../components/Host";
+import AIFeature from "../components/AIFeature";
+import ProfileTab from "../components/ProfileTab";
 
 const ApplicationDetails = () => {
   const details = useSelector((state) => state.details.value);
   const navigate = useNavigate();
   const [applicantsData, setApplicantsData] = useState([]);
+  const hostSwitch = useSelector((state) => state.hostSwitch.value);
+  const profileTab = useSelector((state) => state.profileTab.value);
+  const button = useSelector((state) => state.button.value);
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
   const applicationsHandler = async () => {
     try {
@@ -50,6 +56,9 @@ const ApplicationDetails = () => {
   return (
     <div className="h-fit min-h-screen w-full overflow-x-hidden lg:w-screen bg-[rgb(25,25,25)]">
       <Navbar />
+      {hostSwitch == "on" && <Host />}
+      {button == "on" && <AIFeature />}
+      {profileTab && <ProfileTab />}
       <div className="flex flex-col justify-around gap-6 lg:gap-10 pb-8">
         <div className="mx-4 sm:mx-6 lg:mx-10 p-4 sm:p-6 lg:p-4 lg:py-8 h-auto lg:h-80 border-2 border-blue-600 rounded-2xl flex flex-col-reverse md:flex-row gap-6 lg:gap-0 justify-around items-center">
           <div className="w-full md:flex-1 min-w-0 text-center md:text-left">
@@ -127,13 +136,11 @@ const ApplicationDetails = () => {
                     <a href={data.resume}>
                       <button className="flex text-gray-200 text-xs justify-center items-center gap-x-2 border-2 border-blue-600 rounded-2xl p-2 mt-1 max-w-full">
                         <button className="border-2 border-gray-300 rounded-lg shrink-0">
-                          <img
-                            src="/pdfIcon.png"
-                            alt=""
-                            className="h-7 w-7"
-                          />
+                          <img src="/pdfIcon.png" alt="" className="h-7 w-7" />
                         </button>
-                        <span className="truncate">{data.firstName} {data.lastName} Resume</span>
+                        <span className="truncate">
+                          {data.firstName} {data.lastName} Resume
+                        </span>
                       </button>
                     </a>
                   </div>
@@ -160,8 +167,17 @@ const ApplicationDetails = () => {
                   <div className="border-2 border-blue-600 rounded-full w-fit text-blue-600 text-xs mt-4 mb-2 p-2">
                     Q: Why you should hire me ?
                   </div>
-                  <div className="w-full lg:w-200 text-gray-200 text-xs mb-2 break-words">{data.hire}</div>
-                  <Link to="/candidate-profile" state={{id:data.applicantId}}><button className="w-full max-w-40 lg:w-40 min-h-[44px] lg:min-h-0 p-2 bg-blue-600 rounded-2xl mt-3 text-md text-white font-semibold">View Profile</button></Link>
+                  <div className="w-full lg:w-200 text-gray-200 text-xs mb-2 break-words">
+                    {data.hire}
+                  </div>
+                  <Link
+                    to="/candidate-profile"
+                    state={{ id: data.applicantId }}
+                  >
+                    <button className="w-full max-w-40 lg:w-40 min-h-[44px] lg:min-h-0 p-2 bg-blue-600 rounded-2xl mt-3 text-md text-white font-semibold">
+                      View Profile
+                    </button>
+                  </Link>
                 </div>
               ))}
           </div>
