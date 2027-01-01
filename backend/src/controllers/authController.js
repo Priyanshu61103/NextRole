@@ -135,7 +135,6 @@ export async function saveProfileController(req, resp) {
             return resp.cookie("token", token, cookieOptions).status(200).send({
               message: "User Account Created",
               success: true,
-              token,
               payload,
             });
           },
@@ -167,7 +166,6 @@ export async function saveProfileController(req, resp) {
             return resp.cookie("token", token, cookieOptions).status(200).send({
               message: "User Account Created",
               success: true,
-              token,
               payload,
             });
           },
@@ -230,7 +228,6 @@ export async function loginVerificationController(req, resp) {
                   message: "User Account Verified",
                   success: true,
                   payload,
-                  token,
                 });
               },
             );
@@ -260,7 +257,6 @@ export async function loginVerificationController(req, resp) {
                 message: "User Account Verified",
                 success: true,
                 payload,
-                token,
               });
             },
           );
@@ -342,7 +338,6 @@ export async function loginVerificationController(req, resp) {
                   message: "User Account Verified",
                   success: true,
                   payload,
-                  token,
                 });
               },
             );
