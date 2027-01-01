@@ -2,12 +2,12 @@ import jwt from "jsonwebtoken";
 
 export async function jwtVerificationMiddleware(req, resp, next) {
   try {
-    const { token } = req.cookies;
+    const token  = req.cookies?.token;
     console.log("token:",token);
     if(!token){
         return resp.status(401).send({ message: "Unauthorized User", success: false });
     }
-    await jwt.verify(token, process.env.JWT_SECRETKEY,{expiresIn:"10d"},(error)=>{
+    await jwt.verify(token, process.env.JWT_SECRETKEY,(error)=>{
        if(error)
        return resp.status(401).send({ message: "Unauthorized User", success: false , error}); 
        next();
