@@ -5,8 +5,8 @@ import { profileExistenceCheckingMiddleware } from "../middleware/profileExisten
 
 const authRouter = express.Router();
 
-authRouter.post("/signup-verification",profileExistenceCheckingMiddleware,signUpVerificationController);
-authRouter.post("/otp-verification",otpVerificationController);
-authRouter.post("/save-profile-details",resumeUpload.single("resumeFile"),saveProfileController);
-authRouter.post("/login-verification",loginVerificationController);
+authRouter.post("/api/signup-verification",profileExistenceCheckingMiddleware,signUpVerificationController);
+authRouter.post("/api/otp-verification",otpVerificationController);
+authRouter.post("/api/save-profile-details",resumeUpload.single("resumeFile"),saveProfileController);
+authRouter.post("/api/login-verification",loginVerificationController);
 export default authRouter;

@@ -5,7 +5,7 @@ import { applyController, loadApplicantsController, loadApplicationsController }
 
 const applyRouter = express.Router();
 
-applyRouter.post("/apply/:id",jwtVerificationMiddleware,applyController);
-applyRouter.post("/load-applications",jwtVerificationMiddleware,loadApplicationsController);
-applyRouter.get("/load-applicants/:id",jwtVerificationMiddleware,loadApplicantsController);
+applyRouter.post("/api/apply/:id",jwtVerificationMiddleware,applyController);
+applyRouter.post("/api/load-applications",jwtVerificationMiddleware,loadApplicationsController);
+applyRouter.get("/api/load-applicants/:id",jwtVerificationMiddleware,loadApplicantsController);
 export default applyRouter;

@@ -5,6 +5,6 @@ import { jwtVerificationMiddleware } from "../middleware/jwtVerificationMiddlewa
 
 const resumeAnalysisRouter = express.Router();
 
-resumeAnalysisRouter.post("/analyze-resume",jwtVerificationMiddleware,resumeAnalysisUpload.single("resumeAnalysis"),resumeAnalysisController);
+resumeAnalysisRouter.post("/api/analyze-resume",jwtVerificationMiddleware,resumeAnalysisUpload.single("resumeAnalysis"),resumeAnalysisController);
 
 export default resumeAnalysisRouter;

@@ -6,6 +6,6 @@ import { jwtVerificationMiddleware } from "../middleware/jwtVerificationMiddlewa
 
 const internshipRouter = express.Router();
 
-internshipRouter.post("/add-internship-posting",jwtVerificationMiddleware,internshipUpload.single("imageFile"),postInternshipContoller);
-internshipRouter.post("/fetch-internship-data",fetchIntenshipDataController);
+internshipRouter.post("/api/add-internship-posting",jwtVerificationMiddleware,internshipUpload.single("imageFile"),postInternshipContoller);
+internshipRouter.post("/api/fetch-internship-data",fetchIntenshipDataController);
 export default internshipRouter;

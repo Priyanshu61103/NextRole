@@ -5,6 +5,6 @@ import { jwtVerificationMiddleware } from "../middleware/jwtVerificationMiddlewa
 
 const jobRouter = express.Router();
 
-jobRouter.post("/add-job-posting",jwtVerificationMiddleware,jobUpload.single("imageFile"),postJobContoller);
-jobRouter.post("/fetch-job-data",fetchJobDataController);
+jobRouter.post("/api/add-job-posting",jwtVerificationMiddleware,jobUpload.single("imageFile"),postJobContoller);
+jobRouter.post("/api/fetch-job-data",fetchJobDataController);
 export default jobRouter;
