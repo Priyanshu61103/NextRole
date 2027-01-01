@@ -16,8 +16,8 @@ const cookieOptions = {
    httpOnly:true,
    // cookie will only be sent to encrypted https:// connections
    secure:true,
-   // none means cookie is required as frontend and backend are on different domains
-   sameSite:"none",
+   // lex means cookie is required at same domain
+   sameSite:"lex",
    //how long the cookie will stay saved on backend
    maxAge: 10 * 24 * 60 * 60 * 1000
 }
