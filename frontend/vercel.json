@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://nextrole-iq7d.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
